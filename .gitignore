@@ -1,0 +1,17 @@
+# Python 虛擬環境
+.venv/
+__pycache__/
+*.pyc
+
+# 系統臨時與快取檔案
+.DS_Store
+Thumbs.db
+
+# 專案私密設定檔 (包含 GAS URL 等連線設定)
+config.json
+
+# IDE 與編輯器快取
+.vscode/
+.idea/
+.agents/ignored/
+*.log

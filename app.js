@@ -1,0 +1,734 @@
+/**
+ * iPAS AI應用規劃師檢定系統 - 核心控制引擎 (app.js)
+ */
+
+// 1. 全域變數與狀態管理
+let dbQuestions = [];        // 原始題庫 300 題
+let currentQuestions = [];   // 當前作答題目 (篩選後)
+let currentIndex = 0;        // 當前題目 index
+let userAnswers = {};        // 當前練習/考卷的作答結果 { questionId: selectedOption }
+let examTimer = null;        // 計時器 object
+let examSecondsRemaining = 3600; // 模擬考剩餘秒數 (60分鐘)
+let examMode = 'paper';      // 'paper' | 'mock' | 'errors'
+
+// 本地快取金鑰名稱
+const STORAGE_KEY_ATTEMPTS = 'ipas_attempts';
+const STORAGE_KEY_ERRORS = 'ipas_error_book';
+const STORAGE_KEY_GEMINI_KEY = 'gemini_api_key';
+const STORAGE_KEY_GAS_URL = 'gas_url';
+
+// 考點關鍵字對照，用於動態生成標籤
+const TAG_RULES = [
+  { tags: "AI倫理與法案規範", keywords: ["隱私", "去識別化", "個資", "倫理", "基本法", "著作權", "法規", "規範", "金融機構", "偏誤", "歧視", "公平"] },
+  { tags: "機器學習與特徵工程", keywords: ["Lasso", "正則化", "Regularization", "L1", "L2", "擬合", "偏差", "變異", "k-fold", "決策樹", "機器學習", "監督", "貝氏", "分群", "KNN", "特徵", "編碼", "SVM", "線性迴歸"] },
+  { tags: "生成式AI技術與應用", keywords: ["LLM", "生成式", "Prompt", "提示詞", "幻覺", "RAG", "檢索增強", "Transformer", "微調", "Fine-tuning", "溫度", "Temperature", "Token", "Agent", "湧現"] },
+  { tags: "數據工程與大數據特性", keywords: ["大數據", "ETL", "結構化", "Volume", "Velocity", "Variety", "資料庫", "清洗", "補值", "遺失值", "插補"] },
+  { tags: "AI技術與感知領域", keywords: ["電腦視覺", "影像", "CNN", "辨識", "NLP", "自然語言", "語意", "語音", "推薦系統", "異常偵測", "預測"] }
+];
+
+// 2. DOM 節點初始化
+const DOM = {
+  btnSyncCloud: document.getElementById('btn-sync-cloud'),
+  btnSettingsModal: document.getElementById('btn-settings-modal'),
+  btnCloseSettings: document.getElementById('btn-close-settings'),
+  btnSaveSettings: document.getElementById('btn-save-settings'),
+  settingsModal: document.getElementById('settings-modal'),
+  inputGeminiKey: document.getElementById('input-gemini-key'),
+  inputGasUrl: document.getElementById('input-gas-url'),
+  
+  subjectTag: document.getElementById('subject-tag'),
+  quizTimer: document.getElementById('quiz-timer'),
+  timerCounter: document.getElementById('timer-counter'),
+  questionSourceInfo: document.getElementById('question-source-info'),
+  questionTextContent: document.getElementById('question-text-content'),
+  optionsContainer: document.getElementById('options-container'),
+  
+  btnPrevQuestion: document.getElementById('btn-prev-question'),
+  btnNextQuestion: document.getElementById('btn-next-question'),
+  btnSubmitExam: document.getElementById('btn-submit-exam'),
+  btnAiExplain: document.getElementById('btn-ai-explain'),
+  
+  explanationContainer: document.getElementById('explanation-container'),
+  explanationText: document.getElementById('explanation-text'),
+  btnCloseExplanation: document.getElementById('btn-close-explanation'),
+  
+  selectMode: document.getElementById('select-mode'),
+  selectPaper: document.getElementById('select-paper'),
+  paperSelectGroup: document.getElementById('paper-select-group'),
+  bentoGrid: document.getElementById('bento-grid'),
+  
+  statTotalAttempted: document.getElementById('stat-total-attempted'),
+  statCorrectRate: document.getElementById('stat-correct-rate'),
+  statProgressBar: document.getElementById('stat-progress-bar'),
+  statErrorCount: document.getElementById('stat-error-count'),
+  tagHeatmapCloud: document.getElementById('tag-heatmap-cloud')
+};
+
+// 3. 初始化載入
+window.addEventListener('DOMContentLoaded', async () => {
+  loadSettings();
+  setupEventListeners();
+  await loadQuestionsData();
+});
+
+// 載入 localStorage 設定
+function loadSettings() {
+  const apiKey = localStorage.getItem(STORAGE_KEY_GEMINI_KEY) || '';
+  const gasUrl = localStorage.getItem(STORAGE_KEY_GAS_URL) || '';
+  DOM.inputGeminiKey.value = apiKey;
+  DOM.inputGasUrl.value = gasUrl;
+}
+
+// 事件監聽綁定
+function setupEventListeners() {
+  // 設定 Modal 開關
+  DOM.btnSettingsModal.addEventListener('click', () => DOM.settingsModal.classList.add('active'));
+  DOM.btnCloseSettings.addEventListener('click', () => DOM.settingsModal.classList.remove('active'));
+  DOM.btnSaveSettings.addEventListener('click', saveSettings);
+  
+  // 模式切換
+  DOM.selectMode.addEventListener('change', handleModeChange);
+  DOM.selectPaper.addEventListener('change', () => loadSelectedPaper());
+  
+  // 上下題導航
+  DOM.btnPrevQuestion.addEventListener('click', () => navigateQuestion(-1));
+  DOM.btnNextQuestion.addEventListener('click', () => navigateQuestion(1));
+  
+  // 交卷、AI詳解與同步
+  DOM.btnSubmitExam.addEventListener('click', submitExam);
+  DOM.btnAiExplain.addEventListener('click', triggerAiExplanation);
+  DOM.btnCloseExplanation.addEventListener('click', () => DOM.explanationContainer.classList.remove('active'));
+  DOM.btnSyncCloud.addEventListener('click', syncWithCloud);
+}
+
+// 儲存金鑰設定
+function saveSettings() {
+  const apiKey = DOM.inputGeminiKey.value.trim();
+  const gasUrl = DOM.inputGasUrl.value.trim();
+  
+  localStorage.setItem(STORAGE_KEY_GEMINI_KEY, apiKey);
+  localStorage.setItem(STORAGE_KEY_GAS_URL, gasUrl);
+  
+  alert('設定已儲存！');
+  DOM.settingsModal.classList.remove('active');
+}
+
+// 4. 題庫資料加載與標籤生成
+async function loadQuestionsData() {
+  try {
+    const response = await fetch('questions.json');
+    if (!response.ok) throw new Error('題庫載入失敗，請確認 questions.json 是否存在。');
+    dbQuestions = await response.json();
+    
+    // 動態分配考點 Tags
+    dbQuestions.forEach(q => {
+      let matchedTag = "AI應用綜合考點";
+      for (const rule of TAG_RULES) {
+        if (rule.keywords.some(kw => q.questionText.includes(kw))) {
+          matchedTag = rule.tags;
+          break;
+        }
+      }
+      q.tags = matchedTag;
+    });
+    
+    // 初始化歷屆考卷選單
+    populatePaperDropdown();
+    
+    // 預設加載第一張試卷
+    handleModeChange();
+    
+  } catch (error) {
+    console.error(error);
+    DOM.questionTextContent.innerText = error.message;
+  }
+}
+
+// 初始化歷屆考卷選單
+function populatePaperDropdown() {
+  DOM.selectPaper.innerHTML = '';
+  
+  // 取得所有不重複的 來源 + 科目
+  const papers = {};
+  dbQuestions.forEach(q => {
+    const key = `${q.source} - ${getSubjectName(q.subject)}`;
+    if (!papers[key]) {
+      papers[key] = { source: q.source, subject: q.subject };
+    }
+  });
+  
+  Object.keys(papers).sort().forEach(key => {
+    const option = document.createElement('option');
+    option.value = JSON.stringify(papers[key]);
+    option.innerText = key;
+    DOM.selectPaper.appendChild(option);
+  });
+}
+
+function getSubjectName(subjCode) {
+  if (subjCode === 'Subject_AI_Fundamentals') return '人工智慧基礎概論';
+  if (subjCode === 'Subject_Generative_AI') return '生成式AI應用與規劃';
+  if (subjCode === 'Subject_AI_Tech_App') return '人工智慧技術應用與規劃';
+  if (subjCode === 'Subject_BigData_Analysis') return '大數據處理分析與應用';
+  if (subjCode === 'Subject_MachineLearning_App') return '機器學習技術與應用';
+  return subjCode;
+}
+
+// 5. 模式切換邏輯
+function handleModeChange() {
+  examMode = DOM.selectMode.value;
+  clearInterval(examTimer);
+  DOM.quizTimer.style.display = 'none';
+  DOM.btnSubmitExam.style.display = 'none';
+  DOM.btnAiExplain.style.display = 'none';
+  DOM.explanationContainer.classList.remove('active');
+  userAnswers = {};
+  
+  if (examMode === 'paper') {
+    DOM.paperSelectGroup.style.display = 'block';
+    loadSelectedPaper();
+  } else if (examMode === 'mock') {
+    DOM.paperSelectGroup.style.display = 'none';
+    startMockExam();
+  } else if (examMode === 'errors') {
+    DOM.paperSelectGroup.style.display = 'none';
+    loadErrorBook();
+  }
+}
+
+// A. 歷屆試題練習
+function loadSelectedPaper() {
+  if (DOM.selectPaper.options.length === 0) return;
+  const paperInfo = JSON.parse(DOM.selectPaper.value);
+  
+  currentQuestions = dbQuestions.filter(q => q.source === paperInfo.source && q.subject === paperInfo.subject);
+  currentIndex = 0;
+  
+  // 載入使用者已有的歷史作答答案 (如果有)
+  const attempts = getSavedAttempts();
+  currentQuestions.forEach(q => {
+    if (attempts[q.questionId]) {
+      userAnswers[q.questionId] = attempts[q.questionId].selectedAnswer;
+    }
+  });
+  
+  updateQuizView();
+}
+
+// B. 50 題計時模擬考
+function startMockExam() {
+  // 自動判斷目前載入的題庫包含哪些科目
+  const subjectsInDb = [...new Set(dbQuestions.map(q => q.subject))];
+  
+  // 篩選初級與中級科目
+  const interSubjs = ['Subject_AI_Tech_App', 'Subject_BigData_Analysis', 'Subject_MachineLearning_App'];
+  const hasInter = subjectsInDb.some(s => interSubjs.includes(s));
+  
+  if (hasInter) {
+    // 中級模擬考：科目一抽17題，科目二抽17題，科目三抽16題
+    const sub1 = dbQuestions.filter(q => q.subject === 'Subject_AI_Tech_App');
+    const sub2 = dbQuestions.filter(q => q.subject === 'Subject_BigData_Analysis');
+    const sub3 = dbQuestions.filter(q => q.subject === 'Subject_MachineLearning_App');
+    
+    if (sub1.length < 17 || sub2.length < 17 || sub3.length < 16) {
+      alert('中級題庫數量不足以生成模擬考卷！');
+      return;
+    }
+    
+    const s1 = sub1.sort(() => 0.5 - Math.random()).slice(0, 17);
+    const s2 = sub2.sort(() => 0.5 - Math.random()).slice(0, 17);
+    const s3 = sub3.sort(() => 0.5 - Math.random()).slice(0, 16);
+    currentQuestions = [...s1, ...s2, ...s3].sort(() => 0.5 - Math.random());
+  } else {
+    // 初級模擬考：各抽 25 題
+    const sub1 = dbQuestions.filter(q => q.subject === 'Subject_AI_Fundamentals');
+    const sub2 = dbQuestions.filter(q => q.subject === 'Subject_Generative_AI');
+    
+    if (sub1.length < 25 || sub2.length < 25) {
+      alert('初級題庫數量不足以生成模擬考卷！');
+      return;
+    }
+    
+    const s1 = sub1.sort(() => 0.5 - Math.random()).slice(0, 25);
+    const s2 = sub2.sort(() => 0.5 - Math.random()).slice(0, 25);
+    currentQuestions = [...s1, ...s2].sort(() => 0.5 - Math.random());
+  }
+  
+  currentIndex = 0;
+  userAnswers = {}; // 模擬考不預填答案
+  
+  // 啟動計時器 (60 分鐘)
+  examSecondsRemaining = 3600;
+  DOM.quizTimer.style.display = 'flex';
+  DOM.timerCounter.innerText = "60:00";
+  DOM.btnSubmitExam.style.display = 'inline-flex';
+  
+  examTimer = setInterval(() => {
+    examSecondsRemaining--;
+    if (examSecondsRemaining <= 0) {
+      clearInterval(examTimer);
+      alert('考試時間到！系統已為您自動交卷。');
+      submitExam();
+    } else {
+      const mins = Math.floor(examSecondsRemaining / 60);
+      const secs = examSecondsRemaining % 60;
+      DOM.timerCounter.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+  }, 1000);
+  
+  updateQuizView();
+}
+
+// C. 個人錯題本
+function loadErrorBook() {
+  const errorIds = getSavedErrors();
+  currentQuestions = dbQuestions.filter(q => errorIds.includes(q.questionId));
+  currentIndex = 0;
+  
+  if (currentQuestions.length === 0) {
+    DOM.subjectTag.innerText = "錯題本";
+    DOM.questionSourceInfo.innerText = "";
+    DOM.questionTextContent.innerText = "您的錯題本目前是空的！太棒了，請繼續保持！";
+    DOM.optionsContainer.innerHTML = "";
+    DOM.bentoGrid.innerHTML = "";
+    updateStatsAndHeatmap();
+    return;
+  }
+  
+  // 錯題本內預填上次選錯的答案
+  const attempts = getSavedAttempts();
+  currentQuestions.forEach(q => {
+    if (attempts[q.questionId]) {
+      userAnswers[q.questionId] = attempts[q.questionId].selectedAnswer;
+    }
+  });
+  
+  updateQuizView();
+}
+
+// 6. UI 題目呈現渲染
+function updateQuizView() {
+  if (currentQuestions.length === 0) return;
+  const q = currentQuestions[currentIndex];
+  
+  DOM.subjectTag.innerText = getSubjectName(q.subject);
+  DOM.questionSourceInfo.innerText = `${q.source} - 第 ${q.questionNo} 題 (考點: ${q.tags})`;
+  DOM.questionTextContent.innerText = q.questionText;
+  
+  // 顯示 AI 解析按鈕 (練習模式或錯題模式直接顯示；模擬考模式交卷後才顯示)
+  const isExamSubmitted = (examMode === 'mock' && !examTimer);
+  if (examMode !== 'mock' || isExamSubmitted) {
+    DOM.btnAiExplain.style.display = 'inline-flex';
+  } else {
+    DOM.btnAiExplain.style.display = 'none';
+  }
+  
+  // 渲染選項
+  DOM.optionsContainer.innerHTML = '';
+  const options = [
+    { key: 'A', text: q.optionA },
+    { key: 'B', text: q.optionB },
+    { key: 'C', text: q.optionC },
+    { key: 'D', text: q.optionD }
+  ];
+  
+  options.forEach(opt => {
+    if (!opt.text) return; // 避免渲染空選項
+    
+    const div = document.createElement('div');
+    div.className = 'option-item';
+    div.innerHTML = `
+      <span class="option-prefix">${opt.key}</span>
+      <span class="option-text">${opt.text}</span>
+    `;
+    
+    // 檢查作答與正誤狀態
+    const selected = userAnswers[q.questionId];
+    
+    // 如果是普通練習模式、錯題模式、或是模擬考交卷後，顯示正誤回饋
+    if (examMode !== 'mock' || isExamSubmitted) {
+      if (opt.key === q.correctAnswer) {
+        div.classList.add('correct'); // 標準答案顯示綠色
+      } else if (selected === opt.key) {
+        div.classList.add('incorrect'); // 選錯的答案顯示紅色
+      } else if (selected === opt.key) {
+        div.classList.add('selected');
+      }
+    } else {
+      // 模擬考作答中，僅顯示藍色已選狀態
+      if (selected === opt.key) {
+        div.classList.add('selected');
+      }
+    }
+    
+    div.addEventListener('click', () => selectOption(opt.key));
+    DOM.optionsContainer.appendChild(div);
+  });
+  
+  // 渲染解析內容
+  const savedAttempts = getSavedAttempts();
+  const attempt = savedAttempts[q.questionId];
+  if (attempt && attempt.explanation && (examMode !== 'mock' || isExamSubmitted)) {
+    DOM.explanationText.innerHTML = attempt.explanation;
+    DOM.explanationContainer.classList.add('active');
+  } else {
+    DOM.explanationContainer.classList.remove('active');
+  }
+  
+  // 更新 Bento 作答卡與統計
+  renderBentoGrid();
+  updateStatsAndHeatmap();
+}
+
+// 選擇答案
+function selectOption(optionKey) {
+  // 如果是模擬考且已交卷，禁止修改答案
+  if (examMode === 'mock' && !examTimer) return;
+  
+  const q = currentQuestions[currentIndex];
+  userAnswers[q.questionId] = optionKey;
+  
+  // 練習模式與錯題本模式，立刻判定對錯並儲存紀錄
+  if (examMode !== 'mock') {
+    const isCorrect = optionKey === q.correctAnswer;
+    saveAttempt(q.questionId, optionKey, isCorrect ? 'correct' : 'incorrect');
+    
+    // 錯題本動態管理
+    if (!isCorrect) {
+      addError(q.questionId);
+    } else {
+      // 如果答對了，且處於錯題本模式中，自動從錯題本移出
+      if (examMode === 'errors') {
+        removeError(q.questionId);
+        // 移出後重新加載錯題本
+        setTimeout(() => {
+          loadErrorBook();
+        }, 800);
+      } else {
+        removeError(q.questionId);
+      }
+    }
+  }
+  
+  updateQuizView();
+}
+
+// 導航切換
+function navigateQuestion(direction) {
+  const newIndex = currentIndex + direction;
+  if (newIndex >= 0 && newIndex < currentQuestions.length) {
+    currentIndex = newIndex;
+    updateQuizView();
+  }
+}
+
+// 7. Bento Grid 答題卡生成
+function renderBentoGrid() {
+  DOM.bentoGrid.innerHTML = '';
+  const attempts = getSavedAttempts();
+  const isExamSubmitted = (examMode === 'mock' && !examTimer);
+  
+  currentQuestions.forEach((q, idx) => {
+    const cell = document.createElement('div');
+    cell.className = 'grid-cell';
+    cell.innerText = idx + 1;
+    
+    if (idx === currentIndex) {
+      cell.classList.add('current');
+    }
+    
+    // 決定方格背景顏色
+    const selected = userAnswers[q.questionId];
+    if (examMode === 'mock' && !isExamSubmitted) {
+      // 模擬考作答中：僅標記藍色已選
+      if (selected) cell.classList.add('answered');
+    } else {
+      // 練習模式或模擬考交卷後：標記綠(對)或紅(錯)
+      const attempt = attempts[q.questionId];
+      if (attempt) {
+        if (attempt.status === 'correct') cell.classList.add('correct');
+        else if (attempt.status === 'incorrect') cell.classList.add('incorrect');
+      } else if (selected) {
+        // 如果有選擇但未寫入紀錄 (通常模擬考未交卷前)
+        const isCorrect = selected === q.correctAnswer;
+        if (isCorrect) cell.classList.add('correct');
+        else cell.classList.add('incorrect');
+      }
+    }
+    
+    cell.addEventListener('click', () => {
+      currentIndex = idx;
+      updateQuizView();
+    });
+    DOM.bentoGrid.appendChild(cell);
+  });
+}
+
+// 8. 模擬考交卷結算
+function submitExam() {
+  if (!confirm('您確定要交卷嗎？系統將為您核對分數。')) return;
+  
+  clearInterval(examTimer);
+  examTimer = null; // 標記為已交卷
+  DOM.quizTimer.style.display = 'none';
+  DOM.btnSubmitExam.style.display = 'none';
+  
+  // 計算分數並將錯題加入錯題本，答對的紀錄寫入
+  let correctCount = 0;
+  currentQuestions.forEach(q => {
+    const selected = userAnswers[q.questionId];
+    const isCorrect = selected === q.correctAnswer;
+    
+    if (selected) {
+      saveAttempt(q.questionId, selected, isCorrect ? 'correct' : 'incorrect');
+      if (isCorrect) correctCount++;
+      else addError(q.questionId);
+    } else {
+      // 未作答視同答錯
+      saveAttempt(q.questionId, '', 'incorrect');
+      addError(q.questionId);
+    }
+  });
+  
+  const score = Math.round((correctCount / currentQuestions.length) * 100);
+  alert(`📊 模擬考交卷成功！\n\n得分：${score} 分 (及格標準：70分)\n答對題數：${correctCount} / ${currentQuestions.length}`);
+  
+  currentIndex = 0;
+  updateQuizView();
+}
+
+// 9. 本地儲存 Helper
+function getSavedAttempts() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY_ATTEMPTS)) || {};
+}
+
+function saveAttempt(questionId, selectedAnswer, status, explanation = "") {
+  const attempts = getSavedAttempts();
+  
+  // 如果已存在且有解析，保留原本的解析，避免重複請求 Gemini
+  const existingExp = (attempts[questionId] && attempts[questionId].explanation) ? attempts[questionId].explanation : "";
+  
+  attempts[questionId] = {
+    attemptId: `ATT_${questionId}_${Date.now()}`,
+    questionId: questionId,
+    selectedAnswer: selectedAnswer,
+    status: status,
+    attemptTime: new Date().toISOString(),
+    explanation: explanation || existingExp
+  };
+  localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(attempts));
+}
+
+function getSavedErrors() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY_ERRORS)) || [];
+}
+
+function addError(questionId) {
+  const errors = getSavedErrors();
+  if (!errors.includes(questionId)) {
+    errors.push(questionId);
+    localStorage.setItem(STORAGE_KEY_ERRORS, JSON.stringify(errors));
+  }
+}
+
+function removeError(questionId) {
+  let errors = getSavedErrors();
+  errors = errors.filter(id => id !== questionId);
+  localStorage.setItem(STORAGE_KEY_ERRORS, JSON.stringify(errors));
+}
+
+// 10. 數據統計與考點熱度圖更新
+function updateStatsAndHeatmap() {
+  const attempts = getSavedAttempts();
+  const errors = getSavedErrors();
+  
+  // A. 學習指標計算
+  const totalQuestions = dbQuestions.length;
+  const attemptedIds = Object.keys(attempts);
+  const attemptedCount = attemptedIds.length;
+  
+  DOM.statTotalAttempted.innerText = `${attemptedCount} / ${totalQuestions}`;
+  DOM.statErrorCount.innerText = `${errors.length} 題`;
+  
+  // 計算正確率
+  let correctCount = 0;
+  attemptedIds.forEach(id => {
+    if (attempts[id].status === 'correct') correctCount++;
+  });
+  
+  const accuracy = attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 100) : 0;
+  DOM.statCorrectRate.innerText = `${accuracy}%`;
+  
+  // 更新進度條
+  const progressPercent = totalQuestions > 0 ? (attemptedCount / totalQuestions) * 100 : 0;
+  DOM.statProgressBar.style.width = `${progressPercent}%`;
+  
+  // B. 錯題考點熱度圖生成
+  DOM.tagHeatmapCloud.innerHTML = '';
+  
+  // 統計所有錯題的 Tag 頻率
+  const tagCounts = {};
+  errors.forEach(qId => {
+    const q = dbQuestions.find(item => item.questionId === qId);
+    if (q && q.tags) {
+      tagCounts[q.tags] = (tagCounts[q.tags] || 0) + 1;
+    }
+  });
+  
+  // 渲染標籤
+  Object.keys(tagCounts).forEach(tag => {
+    const count = tagCounts[tag];
+    const span = document.createElement('span');
+    span.className = 'tag-badge';
+    span.innerText = `${tag} (${count})`;
+    
+    // 如果該考點錯超過 3 次，顯示高危發光紅色
+    if (count >= 3) {
+      span.classList.add('high-freq');
+    }
+    DOM.tagHeatmapCloud.appendChild(span);
+  });
+  
+  if (errors.length === 0) {
+    DOM.tagHeatmapCloud.innerHTML = '<span style="font-size:12px; color:var(--text-secondary);">暫無錯題，無考點熱度數據。</span>';
+  }
+}
+
+// 11. AI 詳解助手 (Gemini API 串接)
+async function triggerAiExplanation() {
+  const apiKey = localStorage.getItem(STORAGE_KEY_GEMINI_KEY);
+  if (!apiKey) {
+    alert('請先點選右上角 [⚙️ 設定] 配置您的 Gemini API Key！');
+    DOM.settingsModal.classList.add('active');
+    return;
+  }
+  
+  if (currentQuestions.length === 0) return;
+  const q = currentQuestions[currentIndex];
+  
+  DOM.explanationText.innerText = '正在呼叫 Gemini API 進行深度解析，請稍候...';
+  DOM.explanationContainer.classList.add('active');
+  
+  // 建構 Prompt
+  const promptText = `你是一位專業的 iPAS AI應用規劃師能力鑑定（初階）導師。
+本解題助手受開源專案「李宏毅.skill (https://github.com/voidful/hung-yi-lee-skill)」啟發，旨在運用李宏毅老師的機器學習與生成式 AI 教學思維進行深入淺出的解析。
+
+請詳細解析以下這道選擇題，並引導學生理解：
+
+題目：${q.questionText}
+選項：
+(A) ${q.optionA}
+(B) ${q.optionB}
+(C) ${q.optionC}
+(D) ${q.optionD}
+
+標準答案：${q.correctAnswer}
+
+解說時，請遵循以下李宏毅老師的「知識傳授與直覺引導」框架：
+1. **直覺先行與概念拆解**：
+   - 不要直接丟出複雜公式或生硬定義。請先用一句話（一言以蔽之）點出這題的核心概念。
+   - 遇到難懂的名詞，用最通俗易懂的日常比喻（例如神奇寶貝、抓寶等）將其簡化，說明「這個技術其實就是…而已」，拆解資訊黑話。
+2. **引導思維 genealogy**：
+   - 說明為什麼會有這個問題（怎麼辦呢？），以及這個解決方法是怎麼被想出來的。
+3. **結構化解析**：
+   - **核心考點說明**：明確指出該題的知識領域。
+   - **正確答案解析**：解釋為什麼選 ${q.correctAnswer} 是最合理的。
+   - **其他選項剖析**：逐一簡短說明為什麼其他選項不正確或不適用。
+   - **衝刺心法**：用最精煉的一句話，幫助學生牢記這個觀念。
+
+請使用繁體中文回答，排版清晰美觀，使用 HTML 標籤（如 <strong>, <p>, <ul>, <li>, <br> 等）進行格式化，以便在網頁上完美呈現，但「不要」包覆 Markdown 的 \`\`\`html 標籤。`;
+
+  try {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { text: promptText }
+            ]
+          }
+        ],
+        generationConfig: {
+          temperature: 0.2
+        }
+      })
+    });
+    
+    if (!response.ok) {
+      const errData = await response.json();
+      throw new Error(errData.error?.message || 'API 請求失敗');
+    }
+    
+    const resData = await response.json();
+    let explanationHtml = resData.candidates[0].content.parts[0].text;
+    
+    // 清除潛在的 markdown html 包裝
+    explanationHtml = explanationHtml.replace(/```html/g, '').replace(/```/g, '').trim();
+    
+    // 更新顯示與本地快取
+    DOM.explanationText.innerHTML = explanationHtml;
+    
+    const attempts = getSavedAttempts();
+    if (attempts[q.questionId]) {
+      saveAttempt(q.questionId, userAnswers[q.questionId] || '', attempts[q.questionId].status, explanationHtml);
+    } else {
+      // 若尚未作答但點選解析，寫入空作答紀錄
+      saveAttempt(q.questionId, '', 'incorrect', explanationHtml);
+    }
+    
+  } catch (error) {
+    console.error(error);
+    DOM.explanationText.innerHTML = `<span style="color:var(--color-incorrect);">❌ AI 解析出錯：${error.message}</span>`;
+  }
+}
+
+// 12. 雲端同步邏輯 (與 Google Sheets GAS 通訊)
+async function syncWithCloud() {
+  const gasUrl = localStorage.getItem(STORAGE_KEY_GAS_URL);
+  if (!gasUrl) {
+    alert('請先點選右上角 [⚙️ 設定] 配置您的 Google Sheets GAS Web App URL！');
+    DOM.settingsModal.classList.add('active');
+    return;
+  }
+  
+  const attemptsMap = getSavedAttempts();
+  const attemptsList = Object.values(attemptsMap);
+  
+  if (attemptsList.length === 0) {
+    alert('本地尚無答題紀錄可進行同步。');
+    return;
+  }
+  
+  DOM.btnSyncCloud.innerText = '🔄 同步中...';
+  DOM.btnSyncCloud.disabled = true;
+  
+  try {
+    const response = await fetch(gasUrl, {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'submitAttempts',
+        payload: attemptsList
+      })
+    });
+    
+    if (!response.ok) throw new Error('CORS 或是 GAS 伺服器回傳出錯');
+    const resJson = await response.json();
+    
+    if (resJson.status === 'success') {
+      alert(`🎉 雲端同步完成！\n\n${resJson.message}`);
+    } else {
+      throw new Error(resJson.message);
+    }
+    
+  } catch (error) {
+    console.error(error);
+    alert(`❌ 同步失敗：${error.message}\n\n請確認您的 GAS 權限設定（須為 Anyone）且無網域 CORS 問題。`);
+  } finally {
+    DOM.btnSyncCloud.innerText = '🔄 雲端同步';
+    DOM.btnSyncCloud.disabled = false;
+  }
+}

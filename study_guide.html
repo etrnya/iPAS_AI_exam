@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPAS AI應用規劃師 - 初級能力鑑定核心學理指南</title>
+  <meta name="description" content="本網頁提供 iPAS AI應用規劃師能力鑑定（初階）核心學理知識點整理，以李宏毅老師的直覺與學理邏輯，對齊最新 11506 官方評鑑範圍參考進行整理。">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .guide-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .guide-header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .guide-header h2 {
+      font-size: 32px;
+      background: linear-gradient(135deg, #a78bfa, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .subject-nav {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .nav-btn {
+      padding: 12px 24px;
+      font-size: 16px;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      box-shadow: 0 0 16px var(--primary-glow);
+      border-color: transparent;
+    }
+    .chapter-section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    .chapter-section.active {
+      display: block;
+    }
+    .concept-card {
+      margin-bottom: 24px;
+      padding: 24px;
+    }
+    .concept-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #c084fc;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .concept-body {
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+    .concept-body p {
+      margin-bottom: 12px;
+    }
+    .analogy-box {
+      background: rgba(6, 182, 212, 0.05);
+      border-left: 4px solid var(--secondary);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .analogy-box strong {
+      color: var(--secondary);
+    }
+    .key-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .key-table th, .key-table td {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .key-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-primary);
+    }
+    .punchline-box {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px dashed var(--color-correct);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .punchline-box strong {
+      color: var(--color-correct);
+    }
+    .badge-sub {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="guide-container">
+    <!-- 返回按鈕 -->
+    <a href="index.html" class="btn" style="margin-bottom: 24px;"><span>🏠</span> 返回刷題平台</a>
+
+    <div class="guide-header glass-panel" style="padding: 24px; margin-bottom: 30px;">
+      <h2>🧠 iPAS AI 應用規劃師初級 - 核心學理重點指南</h2>
+      <p style="color: var(--text-secondary);">對齊最新 115.06 版官方評鑑內容範圍參考，結合李宏毅老師 AI 教學學理知識體系進行深度整理</p>
+    </div>
+
+    <!-- 科目導航 -->
+    <div class="subject-nav">
+      <button id="nav-subj1" class="btn nav-btn active">科目一：人工智慧基礎概論</button>
+      <button id="nav-subj2" class="btn nav-btn">科目二：生成式 AI 應用與規劃</button>
+    </div>
+
+    <!-- 科目一重點內容 -->
+    <div id="section-subj1" class="chapter-section active">
+      
+      <!-- L111 人工智慧概念 -->
+      <div class="concept-card glass-panel">
+        <h3 class="concept-title">🛡️ L111 人工智慧概念與全球治理</h3>
+        <div class="concept-body">
+          <p><strong>AI 的定義與分類：</strong></p>
+          <p>人工智慧通常依其應用的任務與能力分為分析型（對歷史數據做樣式識別與洞察）、預測型（基於過去預測未來）、生成型（創造新文字、影音）。</p>
+          
+          <p><strong>國內外 AI 治理、風險評估與監管法規：</strong></p>
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>治理法規/參考手冊</th>
+                <th>核心管理重點與考點防線</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>《人工智慧基本法》草案</strong></td>
+                <td>重視公平性、安全性、透明度與問責性，推動<strong>「監理沙盒（Regulatory Sandbox）」</strong>創新實驗環境，提供容錯彈性。</td>
+              </tr>
+              <tr>
+                <td><strong>數位發展部《公部門 AI 應用手冊》</strong></td>
+                <td>規範公務機關使用 AI。禁止直接將涉及國家機密或個資輸入公共 GAI，強調<strong>「人工最終複核」</strong>機制。</td>
+              </tr>
+              <tr>
+                <td><strong>金管會《金融業運用 AI 指引》</strong></td>
+                <td>金融機構在運用 AI 時，必須對消費者揭露其為 AI 系統自動運作、提供人工複核或異議申訴管道，<strong>但不需公開其核心機器學習模型架構與完整訓練資料</strong>（此為商業機密）。</td>
+              </tr>
+              <tr>
+                <td><strong>AI 產品與系統評測中心 (TCES)</strong></td>
+                <td>評測項目為四大支柱：<strong>資安 (Secure)、公平性 (Fair)、可靠性 (Reliability)、透明性 (Explainable)</strong>。無「效率性 (Efficiency)」。</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="analogy-box">
+            <strong>💡 李宏毅老師學理思維：</strong>
+            你可能會想說，為什麼政府要管那麼多？其實你想想看，AI 模型在學的時候是「硬 train 一發」，它把網路上好的壞的資料通通吞下去，這就很容易學到偏見（Bias），或者是被壞人鑽漏洞（資安問題）。所以所謂的「治理」，其實就是定出遊戲規則，讓模型在發揮神奇能力的同時，不會因為學壞了而回過頭來傷害人類，就這樣而已。
+          </div>
+          
+          <div class="punchline-box">
+            <strong>🔥 衝刺心法：</strong> TCES 認證只有「安公可透」；金融指引必備「申訴揭露」，但「拒絕公開模型源碼與原始資料」。
+          </div>
+        </div>
+      </div>
+
+      <!-- L112 資料處理與分析概念 -->
+      <div class="concept-card glass-panel">
+        <h3 class="concept-title">📊 L112 資料處理、分析流程與資料安全</h3>
+        <div class="concept-body">
+          <p><strong>大數據的 5V 特性：</strong></p>
+          <ul>
+            <li><strong>Volume (資料量)</strong>：資料規模龐大。</li>
+            <li><strong>Velocity (即時性/速度)</strong>：資料產生與處理的速度極快（例如每秒回傳的感測器即時數據）。</li>
+            <li><strong>Variety (多樣性)</strong>：包含結構化、半結構化與非結構化資料。</li>
+            <li><strong>Veracity (真實性)</strong>：確保資料來源真實與正確。</li>
+            <li><strong>Value (價值)</strong>：從大數據中提取出有用的商業或決策價值。</li>
+          </ul>
+
+          <p><strong>資料型態對照：</strong></p>
+          <ul>
+            <li><strong>結構化</strong>：表格資料（如 ERP 訂單）。</li>
+            <li><strong>半結構化</strong>：具標記但非表格（如 XML、JSON）。</li>
+            <li><strong>非結構化</strong>：無固定結構（如技師手寫報告 PDF、產品焊接瑕疵影像）。</li>
+          </ul>
+
+          <p><strong>資料整理、特徵工程與標準化：</strong></p>
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>處理技術</th>
+                <th>實務方法與避坑原則</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>One-Hot Encoding</strong></td>
+                <td>適用於<strong>無順序關係</strong>的類別型欄位（如職業）。為每個類別開闢 0/1 獨立欄位。若誤用 Label Encoding 會讓模型誤判其大小。</td>
+              </tr>
+              <tr>
+                <td><strong>時序遺漏值插補</strong></td>
+                <td>不可隨意刪除或填 0。應使用<strong>前後時間點的觀測值進行線性插補</strong>以維護時間連續性。</td>
+              </tr>
+              <tr>
+                <td><strong>資料標準化 (Standardization)</strong></td>
+                <td>消除特徵尺度的影響。SVM、KNN、線性回歸對特徵尺度極其敏感，必須做標準化；但<strong>決策樹 (Decision Tree) 對尺度最不敏感，無需進行標準化</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>去識別化 (Anonymization)</strong></td>
+                <td>卡號、個資應替換為隨機編號且不保留對照表，才能符合個人資料保護法去識別化規範。</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="analogy-box">
+            <strong>💡 李宏毅老師學理思維：</strong>
+            資料處理其實就像是我們做菜前的備料。模型（也就是廚師）再強，你給它爛掉的食材它也煮不出好吃的菜，這就是垃圾進、垃圾出（Garbage In, Garbage Out）。所以特徵工程在做的事情，就是把人類世界的文字、類別，包裝成計算機能讀懂的向量表示法，讓模型能順利地硬 train 一發，就這麼簡單。
+          </div>
+
+          <div class="punchline-box">
+            <strong>🔥 衝刺心法：</strong> 無順序別編碼（One-Hot）、時序遺漏用插補、決策樹免標準化！
+          </div>
+        </div>
+      </div>
+
+      <!-- L113 機器學習概念 -->
+      <div class="concept-card glass-panel">
+        <h3 class="concept-title">🤖 L113 機器學習基本原理與常見模型</h3>
+        <div class="concept-body">
+          <p><strong>機器學習的三種範式：</strong></p>
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>學習範式</th>
+                <th>資料要求</th>
+                <th>適用任務與情境</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>監督式學習 (Supervised)</strong></td>
+                <td><strong>必須有標註 (Labeled)</strong></td>
+                <td>分類（預測類別，如瑕疵檢測）與回歸（預測連續數值，如股價）。</td>
+              </tr>
+              <tr>
+                <td><strong>非監督式學習 (Unsupervised)</strong></td>
+                <td><strong>沒有標註資料</strong></td>
+                <td>分群（Clustering，將顧客依消費特徵自動分組，但無法直接預測對錯）、降維（Dimensionality Reduction）。</td>
+              </tr>
+              <tr>
+                <td><strong>強化學習 (Reinforcement)</strong></td>
+                <td>無標註，靠<strong>環境回饋</strong></td>
+                <td>模型透過反覆嘗試（試錯）與環境獎懲，學習最佳決策（如自動駕駛路徑規劃）。</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p><strong>模型評估與 Bias-Variance Tradeoff：</strong></p>
+          <ul>
+            <li><strong>偏差 (Bias)</strong>：模型預測值與真實值的平均誤差。偏差過高會導致<strong>欠擬合 (Underfitting)</strong>。</li>
+            <li><strong>變異 (Variance)</strong>：模型在不同訓練集上的穩定度。變異過高會導致<strong>過度擬合 (Overfitting)</strong>。</li>
+            <li><strong>k-fold 交叉驗證</strong>：標準 k-fold 會隨機切分數據，對於<strong>時間序列資料</strong>會破壞其時間依賴性（導致拿未來預測過去），因此不適用。</li>
+          </ul>
+
+          <p><strong>L1 (Lasso) vs L2 (Ridge) 正規化：</strong></p>
+          <ul>
+            <li><strong>L1 正規化 (Lasso)</strong>：使用絕對值懲罰。促使模型參數變為 0，產生<strong>稀疏解 (Sparse)</strong>，常用於特徵選擇。</li>
+            <li><strong>L2 正規化 (Ridge)</strong>：使用平方值懲罰。使參數縮小趨近於 0，但不為 0，參數分布平滑。</li>
+          </ul>
+
+          <div class="punchline-box">
+            <strong>🔥 衝刺心法：</strong> 分群找規律用非監督、試錯回饋強化學。L1 Lasso 變零產生稀疏，L2 Ridge 平滑保留完整特徵。
+          </div>
+        </div>
+      </div>
+
+      <!-- L114 鑑別式 AI 與生成式 AI 概念 -->
+      <div class="concept-card glass-panel">
+        <h3 class="concept-title">👁️ L114 鑑別式 AI 與生成式 AI 的原理與整合</h3>
+        <div class="concept-body">
+          <p><strong>鑑別式 AI (Discriminative) vs 生成式 AI (Generative)：</strong></p>
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>鑑別式 AI</th>
+                <th>生成式 AI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>核心目的</strong></td>
+                <td><strong>預測與分類</strong>。學習資料與標籤之間的決策邊界 $P(Y|X)$。</td>
+                <td><strong>創造與生成</strong>。學習資料的整體機率分佈 $P(X)$ 或條件分佈 $P(X|Y)$。</td>
+              </tr>
+              <tr>
+                <td><strong>應用實例</strong></td>
+                <td>判斷圖片是否為電路板瑕疵、預測客戶違約率。</td>
+                <td>根據提示詞生成行銷文案、自動補全程式碼、合成逼真的人臉影像。</td>
+              </tr>
+              <tr>
+                <td><strong>整合應用</strong></td>
+                <td colspan="2">在實際系統中兩者常結合。例如：先用<strong>生成式 AI</strong> 模擬出極端的黑天鵝數據，再用<strong>鑑別式 AI</strong> 訓練防範這些極端事件，或者生成式模型生成內容後，交由鑑別式模型做安全性與偏誤過濾。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="punchline-box">
+            <strong>🔥 衝刺心法：</strong> 鑑別式畫邊界做分類預測；生成式學分佈生文字影音！
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 科目二重點內容 -->
+    <div id="section-subj2" class="chapter-section">
+      
+      <!-- L121 No code / Low code 概念 -->
+      <div class="concept-card glass-panel">
+        <h3 class="concept-title">🛠️ L121 No Code / Low Code 開發概念</h3>
+        <div class="concept-body">
+          <p><strong>基本認知、優勢與限制：</strong></p>
+          <p>No Code / Low Code 平台的核心目標是簡化應用軟體與 AI 技術開發的門檻，推動技術的普及化。</p>
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>平台類型</th>
+                <th>基本概念與優勢</th>
+                <th>侷限與適用場景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>No Code (無程式碼)</strong></td>
+                <td>完全不需編寫代碼。全視覺化拖放操作。開發成本低、速度極快。</td>
+                <td>無法進行深度系統客製化與複雜邏輯開發。適用於<strong>非技術背景者進行快速原型設計 (Prototype)</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>Low Code (低程式碼)</strong></td>
+                <td>視覺化設計為主，但允許編寫<strong>少量程式碼</strong>。靈活性強，可進行 API 整合與邏輯拓展。</td>
+                <td>仍需要少許程式設計知識。適用於中大型企業整合複雜流程與高客製化場景。</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="analogy-box">
+            <strong>💡 李宏毅老師學理思維：</strong>
+            這就像是我們在堆樂高積木一樣。No Code 就是給你已經拼好的大板塊，你只要擺一擺就拼好了，很快但不能改積木長度；Low Code 則是允許你拿出一些小磚塊（自己寫點程式碼），把大板塊接起來。這能讓不會寫程式碼的人也能參與 AI 的建立，就是 AI 民主化。
+          </div>
+
+          <div class="punchline-box">
+            <strong>🔥 衝刺心法：</strong> 快速原型（Prototype）首選 No Code，企業流程整合與高彈性首選 Low Code。
+          </div>
+        </div>
+      </div>
+
+      <!-- L122 生成式 AI 應用領域與工具使用 -->
+      <div class="concept-card glass-panel">
+        <h3 class="concept-title">🤖 L122 生成式 AI 工具集、RAG 與提示工程</h3>
+        <div class="concept-body">
+          <p><strong>主流工具應用場域：</strong></p>
+          <ul>
+            <li><strong>文字生成與對話</strong>：ChatGPT, Gemini, Cursor (AI 程式碼編輯器)。</li>
+            <li><strong>圖像生成</strong>：Midjourney, DALL-E。</li>
+            <li><strong>AI 代理與客製化助理</strong>：Copilot Studio (微軟低程式碼 AI 助理建立平台)。</li>
+          </ul>
+
+          <p><strong>如何善用工具 —— 提示詞工程 (Prompt Engineering)：</strong></p>
+          <ul>
+            <li><strong>Zero-Shot (零樣本提示)</strong>：直接給任務，不給範例（例如：「幫我翻譯這句話」）。</li>
+            <li><strong>Few-Shot (少樣本提示)</strong>：給出 1-3 個範例，讓模型模仿格式輸出（對於特定邏輯或格式非常有效）。</li>
+            <li><strong>Chain-of-Thought (CoT, 思維鏈)</strong>：引導模型「一步步思考（Let's think step by step）」，對於複雜的邏輯推理、數學計算能大幅降低錯誤率。</li>
+          </ul>
+
+          <p><strong>RAG (檢索增強生成)：</strong></p>
+          <p>本質是將外部資料庫的相關文獻檢索出來，與 Prompt 一同發送給大模型。<strong>RAG 是目前企業級應用中，防範幻覺（Hallucination）、節省微調成本最有效率的技術架構</strong>。</p>
+
+          <div class="punchline-box">
+            <strong>🔥 衝刺心法：</strong> 開卷考（RAG）速度快成本低，最防幻覺；邏輯推導用 CoT（一步步想），精準度翻倍！
+          </div>
+        </div>
+      </div>
+
+      <!-- L123 生成式 AI 導入評估規劃與風險管理 -->
+      <div class="concept-card glass-panel">
+        <h3 class="concept-title">📈 L123 生成式 AI 導入指引、目標設置與風險控制</h3>
+        <div class="concept-body">
+          <p><strong>導入評估與規劃步驟：</strong></p>
+          <ol>
+            <li><strong>需求與技術評估</strong>：參考經濟部產業發展署《AI 導入指引》，進行商業效益與成本分析。</li>
+            <li><strong>規劃目標與資源</strong>：確立專案邊界與可用數據規模。</li>
+            <li><strong>設計解決方案與測試</strong>：選擇使用 Prompt、RAG 還是客製化微調。</li>
+            <li><strong>合規與風險評量</strong>：測試輸出安全性。</li>
+          </ol>
+
+          <p><strong>公部門與金融業安全紅線：</strong></p>
+          <table class="key-table">
+            <thead>
+              <tr>
+                <th>管理原則</th>
+                <th>公部門與金融合規規範</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>資料洩漏防護</strong></td>
+                <td>公務機密、病患個資、金融帳務資料，<strong>絕對不能</strong>輸入未經授權的外部生成式 AI（如公開的 ChatGPT 網頁端）。</td>
+              </tr>
+              <tr>
+                <td><strong>人工最終複核</strong></td>
+                <td>AI 產生的報告、文書、公文，<strong>必須經過承辦人 100% 人工最終複核與修正</strong>，不能直接當作最終結果。</td>
+              </tr>
+              <tr>
+                <td><strong>AI 協同標記</strong></td>
+                <td>公務文書若有使用生成式 AI 協助，應視需要<strong>明確標記</strong>其為 AI 協同製作。</td>
+              </tr>
+              <tr>
+                <td><strong>決策輔助定位</strong></td>
+                <td>AI 模型定位為輔助工具，<strong>禁止</strong>將 AI 產出的未證實資訊做為行政或授信決策的唯一依據。</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="analogy-box">
+            <strong>💡 李宏毅老師學理思維：</strong>
+            AI 很多時候就像是一個「有自信但偶爾會說謊的小助手」。它雖然寫公文、打報告快得不得了，但它本質是機率接龍，所以可能會幻覺說謊。所以政府跟金融業在管這件事的時候，有一條最重要的天條：**最後要把關的一定要是人**。AI 寫完東西，你一定要親眼看過、審查過，才能發出去。這就是「人在迴圈上（Human-over-the-loop）」，也是我們在談 AI 風險管理時的核心。
+          </div>
+
+          <div class="punchline-box">
+            <strong>🔥 衝刺心法：</strong> 機密不輸入、產出人複核、標記 AI 製、決策不獨斷。這四條天規是必考的黃金防線！
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btnSubj1 = document.getElementById('nav-subj1');
+    const btnSubj2 = document.getElementById('nav-subj2');
+    const secSubj1 = document.getElementById('section-subj1');
+    const secSubj2 = document.getElementById('section-subj2');
+
+    btnSubj1.addEventListener('click', () => {
+      btnSubj1.classList.add('active');
+      btnSubj2.classList.remove('active');
+      secSubj1.classList.add('active');
+      secSubj2.classList.remove('active');
+    });
+
+    btnSubj2.addEventListener('click', () => {
+      btnSubj2.classList.add('active');
+      btnSubj1.classList.remove('active');
+      secSubj2.classList.add('active');
+      secSubj1.classList.remove('active');
+    });
+  </script>
+</body>
+</html>

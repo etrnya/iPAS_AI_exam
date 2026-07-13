@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPAS AI應用規劃師能力鑑定學習系統 - 智慧衝刺平台</title>
+  <meta name="description" content="本系統專為 11月7日 iPAS AI應用規劃師能力鑑定（初階）所設計，整合歷屆模擬題庫、AI智慧解題助手與錯題熱度追蹤。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- 頂部導覽列 -->
+    <header class="glass-panel">
+      <div class="logo-section">
+        <h1><span>🧠</span> iPAS AI 應用規劃師衝刺平台</h1>
+        <p>倒數衝刺：2026 年 11 月 07 日 考試正式起跑</p>
+      </div>
+      <div class="header-controls">
+        <a href="study_guide.html" class="btn" title="查看初階考試核心重點教學指南">
+          <span>📖</span> 重點教學
+        </a>
+        <button id="btn-sync-cloud" class="btn" title="同步答題紀錄與錯題至雲端">
+          <span>🔄</span> 雲端同步
+        </button>
+        <button id="btn-settings-modal" class="btn btn-icon" title="API 金鑰與連線設定">
+          <span>⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主體內容區 -->
+    <main>
+      <!-- 左側：作答區與題目卡 -->
+      <section class="quiz-area">
+        <div class="quiz-container glass-panel">
+          <div class="quiz-header">
+            <span id="subject-tag" class="subject-badge">人工智慧基礎概論</span>
+            <div id="quiz-timer" class="timer" style="display: none;">
+              <span>⏱️</span> <span id="timer-counter">60:00</span>
+            </div>
+          </div>
+
+          <!-- 試題內容 -->
+          <div class="question-section">
+            <div id="question-source-info" class="question-meta">115年第二次初級 - 第 1 題</div>
+            <h2 id="question-text-content" class="question-text">
+              請選擇左側的考卷或科目開始作答。如果這是第一次啟動，請點選右上角設定 API 金鑰與 Google Sheets 連線，以開通完整 AI 與同步功能。
+            </h2>
+            
+            <!-- 選擇題選項 -->
+            <div id="options-container" class="options-list">
+              <!-- 動態生成選項 -->
+            </div>
+          </div>
+
+          <!-- 下方按鍵列 -->
+          <div class="quiz-footer">
+            <button id="btn-prev-question" class="btn">
+              <span>⬅️</span> 上一題
+            </button>
+            <div class="footer-center-buttons">
+              <button id="btn-submit-exam" class="btn btn-secondary pulse-primary" style="display: none;">
+                交卷並評分
+              </button>
+              <button id="btn-ai-explain" class="btn btn-primary" style="display: none;">
+                💡 AI 詳解助手
+              </button>
+            </div>
+            <button id="btn-next-question" class="btn">
+              下一題 <span>➡️</span>
+            </button>
+          </div>
+
+          <!-- AI 詳細解析面版 -->
+          <div id="explanation-container" class="explanation-panel">
+            <div class="explanation-header">
+              <span>🤖 Gemini 導師解析</span>
+              <button id="btn-close-explanation" class="close-btn" style="font-size: 14px;">[收起]</button>
+            </div>
+            <div id="explanation-text" class="explanation-body">
+              正在尋找最佳解題思路...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右側：側邊欄 (設定、作答卡、統計) -->
+      <aside class="sidebar">
+        <!-- 模式與考卷選擇 -->
+        <div class="sidebar-widget glass-panel">
+          <h3 class="widget-title">🎯 練習模式</h3>
+          
+          <div class="form-group">
+            <label for="select-mode">作答模式</label>
+            <div class="select-wrapper">
+              <select id="select-mode">
+                <option value="paper">歷屆試題練習</option>
+                <option value="mock">50題模擬試驗 (計時)</option>
+                <option value="errors">個人錯題本重點溫習</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="paper-select-group">
+            <label for="select-paper">選擇考古卷</label>
+            <div class="select-wrapper">
+              <select id="select-paper">
+                <!-- 動態加載 -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Grid 作答卡 -->
+        <div class="sidebar-widget glass-panel">
+          <h3 class="widget-title">📊 答題 Bento 卡</h3>
+          <div id="bento-grid" class="bento-card-grid">
+            <!-- 動態生成題目小方格 -->
+          </div>
+        </div>
+
+        <!-- 個人進度統計 -->
+        <div class="sidebar-widget glass-panel">
+          <h3 class="widget-title">📈 學習進度指標</h3>
+          <div class="stats-list">
+            <div class="stat-item">
+              <span>總作答題數：</span>
+              <span id="stat-total-attempted" class="stat-value">0 / 0</span>
+            </div>
+            <div class="stat-item">
+              <span>正確答對率：</span>
+              <span id="stat-correct-rate" class="stat-value">0%</span>
+            </div>
+            <div class="stat-item" style="flex-direction: column;">
+              <span>答題進度條：</span>
+              <div class="progress-bar-container">
+                <div id="stat-progress-bar" class="progress-bar-fill"></div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <span>錯題本總數：</span>
+              <span id="stat-error-count" class="stat-value">0 題</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 錯題熱度標籤 -->
+        <div class="sidebar-widget glass-panel">
+          <h3 class="widget-title">🔥 弱點考點熱度 (Tags)</h3>
+          <div id="tag-heatmap-cloud" class="tag-cloud">
+            <!-- 動態生成錯題考點標籤 -->
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 設定金鑰/Sheets URL 彈窗 -->
+  <div id="settings-modal" class="modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3>⚙️ 系統 API 與連線配置</h3>
+        <button id="btn-close-settings" class="close-btn">&times;</button>
+      </div>
+      <div class="form-group">
+        <label for="input-gemini-key">Gemini API Key</label>
+        <input type="password" id="input-gemini-key" placeholder="輸入您的 AI 憑證金鑰 (例如 AIzaSy...)">
+        <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">
+          金鑰將安全儲存於您本地瀏覽器 LocalStorage，不會上傳至任何伺服器。
+        </p>
+      </div>
+      <div class="form-group">
+        <label for="input-gas-url">Google Sheets GAS Web App URL</label>
+        <input type="text" id="input-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
+        <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">
+          填入部署好的 GAS 網址。答題紀錄與錯題將自動與此 Sheets 同步備份。
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn btn-primary">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
