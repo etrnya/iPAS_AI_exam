@@ -15,3 +15,6 @@ config.json
 .idea/
 .agents/ignored/
 *.log
+
+# 排除原始教材與考卷 PDF 資料夾，徹底規避著作權爭議並減小倉庫體積
+iPAS/
