@@ -10,7 +10,7 @@
     "optionC": "人類平時不參與 AI 的運作,僅在發生異常或重大錯誤時才接手控 制;",
     "optionD": "AI 的所有判斷與行動在執行前,皆須經過人類逐一審核與批准",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -24,7 +24,7 @@
     "optionC": "特徵交叉(Feature Cross);",
     "optionD": "寬深模型(Wide and Deep)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -38,7 +38,7 @@
     "optionC": "L 表示將目標儲存庫經過反加密處理載入資料;",
     "optionD": "T 包括資料的清理與排序",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -52,7 +52,7 @@
     "optionC": "L1 運用減少權重的絕對值來控制模型的複雜度;",
     "optionD": "L2 較 L1 正則化方法會將特徵權重趨近於零",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -66,7 +66,7 @@
     "optionC": "訓練資料中類別分布不均,使模型在少數類別上表現不佳;",
     "optionD": "如何在模型偏差與變異之間取得平衡,以避免過度擬合或欠擬合",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -80,7 +80,7 @@
     "optionC": "L1 對大係數懲罰較強,促使稀疏解; 答案 題 目",
     "optionD": "L1 會轉換損失函數為非凸形",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -94,7 +94,7 @@
     "optionC": "側重探索資料中樣本間的相似性,將資料自動分成不同群組的模 型;",
     "optionD": "透過試錯學習,根據行動結果的獎勵或懲罰來優化決策策略的模型",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -108,7 +108,7 @@
     "optionC": "強化學習 Q-learning 函數模型;",
     "optionD": "基因演算法(Genetic Algorithm)",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -122,7 +122,7 @@
     "optionC": "AI Trust Label;",
     "optionD": "AI Ethics Review Board",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -136,7 +136,7 @@
     "optionC": "每日公布人工智慧系統運作狀況;",
     "optionD": "指派高階主管或委員會進行監督管理",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -150,7 +150,7 @@
     "optionC": "透過已知交通事故記錄預測未來事故發生機率;",
     "optionD": "根據歷史股價預測未來股市的走勢 答案 題 目",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -164,7 +164,7 @@
     "optionC": "直方圖(Histogram);",
     "optionD": "長條圖(Bar Chart)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -178,7 +178,7 @@
     "optionC": "在顧客購買紀錄中,利用已知的「顧客是否流失」標籤,訓練模型 以預測新顧客未來是否會流失 — 強 化 式 學 習 (Reinforcement Learning);",
     "optionD": "在股票市場資料中,輸入歷史股價序列,嘗試將未來可能走勢劃分 成若干 「上升型、盤整型、下降型」 群組,無需使用任何標籤 — 非監 督式學習(Unsupervised Learning)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -192,7 +192,7 @@
     "optionC": "建構模型推算下一季的主力商品銷量,以規劃備貨與倉儲資源配 置;",
     "optionD": "透過熱圖分析廣告投放成本與訂單轉換率之間的潛在關聯性",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -206,7 +206,7 @@
     "optionC": "類別 A 與 B 各一半,無法分類;",
     "optionD": "類別 A 或 B,視距離遠近加權而定",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -220,7 +220,7 @@
     "optionC": "RNN 無法捕捉時間上的依賴關係,因此預測準確度低;",
     "optionD": "RNN 只能用於分類任務,不能應用於時間序列預測",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -234,7 +234,7 @@
     "optionC": "非監督式學習(Unsupervised Learning);",
     "optionD": "遷移學習(Transfer Learning)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -248,7 +248,7 @@
     "optionC": "Deep Q-Learning 透過深度神經網路近似 Q 值,避免了 Q 表在高維 空間中難以擴展的問題;",
     "optionD": "Deep Q-Learning 無法搭配經驗回放(Experience Replay) ,因為 會導致樣本順序被打亂",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -262,7 +262,7 @@
     "optionC": "Hinge 損失(Hinge Loss);",
     "optionD": "KL 散度(Kullback-Leibler Divergence)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -276,7 +276,7 @@
     "optionC": "決策樹(Decision Tree);",
     "optionD": "K 平均演算法(K-means)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -290,7 +290,7 @@
     "optionC": "決策樹(Decision Tree);",
     "optionD": "隨機森林(Random Forest)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -304,7 +304,7 @@
     "optionC": "編碼器將資料轉換為潛在空間表示,解碼器再重建資料;",
     "optionD": "編碼器利用最大邊際機率對資料進行異常點偵測",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -318,7 +318,7 @@
     "optionC": "隱私及資安;",
     "optionD": "互動性",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -332,7 +332,7 @@
     "optionC": "較大的參數量能提升模型的表達能力與預測效能,但需足夠訓練資 料支持;",
     "optionD": "增加參數量不影響記憶體使用,只會影響計算速度",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -346,7 +346,7 @@
     "optionC": "調整或擴充訓練語料,使不同群體或類型資料的比例更加平衡,避 免模型過度偏向出現頻率高的類別;",
     "optionD": "對訓練資料施加額外正則化或噪音,使模型在學習過程中對偏見敏 感度降低",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -360,7 +360,7 @@
     "optionC": "微調後模型的部分權重產生偏移,導致模型無法針對較長的文字進 行回應;",
     "optionD": "模型過度適應微調的資料分佈,逐漸遺忘先前預訓練所獲得的廣泛 知識,在原有任務或廣泛領域上表現變差",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -374,7 +374,7 @@
     "optionC": "在訓練時僅更新部分權重而將其他權重凍結,從而減少需要調整的 參數數量;",
     "optionD": "根據注意力分數動態跳過處理部分輸入 Token,以減少每次前向傳 播的計算",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -388,7 +388,7 @@
     "optionC": "Softmax 函數的計算,因為對每個 Token 都需要執行繁重的運算;",
     "optionD": "自注意力層的計算和其記憶體使用,因為注意力矩陣的大小隨序列 長度呈平方級增長 答案 題 目",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -402,7 +402,7 @@
     "optionC": "將黑箱模型轉換成完全可解釋的模型作為替代;",
     "optionD": "用於生成大量擬真數據來替代訓練集",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -416,7 +416,7 @@
     "optionC": "利用解釋機制增強模型預測的統計顯著性與準確度,使其在研究及 實務應用中更具科學性;",
     "optionD": "透過提供透明化的運作過程,進而減輕臨床人員負擔,並提升醫療 服務的整體效率",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -430,7 +430,7 @@
     "optionC": "需要建構時間序列因果圖來處理客戶信用狀況的動態變化,並預測 未來可能的信用評分軌跡;",
     "optionD": "生成的反事實樣本必須滿足特徵間的因果約束和業務邏輯約束,同 時確保建議的改變在現實中具有可操作性且符合公平放貸法規",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -444,7 +444,7 @@
     "optionC": "將樣本隨機重新排列後,多次計算平均值以消除偏態影響;",
     "optionD": "完全依賴樣本標準差來估計母體參數,忽略分布形態 答案 題 目",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -458,7 +458,7 @@
     "optionC": "使用經過時間序列特化的 SMOTE 技術生成異常樣本,以平衡異常與 正常資料比例;",
     "optionD": "採用基於重建誤差的自編碼器模型( Sequence-to-Sequence Autoencoder)進行異常偵測,並僅使用正常資料進行訓練",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -472,7 +472,7 @@
     "optionC": "建立欄位命名標準,統一金額單位與格式,進行欄位正規化與語義 合併,減少重複資訊影響特徵重要性估計;",
     "optionD": "將重複欄位視為類別欄位 , 進行One-hot 編碼 (One-hot encoding) 後輸入模型,以避免數值誤導模型學習過程",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -486,7 +486,7 @@
     "optionC": "模型過度聚焦於稀有類別樣本,導致對多數類別的預測能力下降, 整體效能受損; 答案 題 目",
     "optionD": "模型學到的決策邊界主要由多數類別主導,忽視了稀有類別,造成 該類別的召回率(Recall)大幅降低",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -500,7 +500,7 @@
     "optionC": "繪製各類流量來源對轉換率的關聯圖,尋找潛在關係;",
     "optionD": "對不同購物路徑設定統計假設並進行雙樣本 t 檢定",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -514,7 +514,7 @@
     "optionC": "將資料完全隨機打散,以降低序列相關性對模型訓練造成的影響;",
     "optionD": "在模型評估時,針對相鄰時間區段進行誤差合併,以便用整體估計 方式修正詐騙比例",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -528,7 +528,7 @@
     "optionC": "採用索引的增量或分段更新方式,使新資料能即時納入而不需全部 重建;",
     "optionD": "建立常見問題的標準答案集,透過快速檢索回應以降低模型負擔",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -542,7 +542,7 @@
     "optionC": "將所有病人的住院日數進行標準化處理,以減少數值範圍差異的影 響;",
     "optionD": "只採用單一的整體決定係數 (R²) 作為模型優劣的判斷依據",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -556,7 +556,7 @@
     "optionC": "2、4、6;",
     "optionD": "2、3、5",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -570,7 +570,7 @@
     "optionC": "數值標準化(Numerical Standardization);",
     "optionD": "One-hot 編碼(One-hot Encoding)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -584,7 +584,7 @@
     "optionC": "聯邦學習(Federated Learning);",
     "optionD": "交叉驗證(Cross-validation)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -598,7 +598,7 @@
     "optionC": "One-hot 編碼(One-hot Encoding);",
     "optionD": "數值標準化(Numerical Standardization)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -612,7 +612,7 @@
     "optionC": "根據顧客的消費行為與特徵,將顧客自動劃分為數個群組,以便進 行差異化行銷;",
     "optionD": "透過大量已標註影像,訓練深度學習模型來辨識照片中的物件種類",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -626,7 +626,7 @@
     "optionC": "透過 Z 分數 (Z-score) 或標準差範圍檢測異常值 , 並依研究需求決 定是否調整或移除; 答案 題 目",
     "optionD": "將檢測到的離群值以 Label Encoding 編碼,轉換為序號標籤以避 免影響原始分布",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -640,7 +640,7 @@
     "optionC": "使用模型評估特徵對預測結果的重要性,並保留對目標變數影響較 大的欄位;",
     "optionD": "將特徵透過降維方法(如 PCA)轉換為新特徵,再用於模型訓練",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -654,7 +654,7 @@
     "optionC": "減少樣本量提升訓練速度;",
     "optionD": "對目標變數或特徵進行標準化",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -668,7 +668,7 @@
     "optionC": "追蹤公司近一年營收的時間序列變化,以了解整體成長趨勢;",
     "optionD": "檢視產品價格與月銷售量之間的關聯性,以評估是否具線性相關",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -682,7 +682,7 @@
     "optionC": "偏見與歧視;",
     "optionD": "惡意與濫用可能性",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -696,7 +696,7 @@
     "optionC": "在推論過程中,有效管理與分配龐大的輸入資料量以避免資源壅 塞;",
     "optionD": "在叢集環境中精確安排推論任務,以提升GPU/TPU 等硬體資源的利 用率 《以下空白》",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -710,7 +710,7 @@
     "optionC": "模型僅依循 UML(Unified Modeling Language)等傳統建模方式, 缺乏針對 Low Code 環境的延展性;",
     "optionD": "模型在 Low Code 平台中已被自動程式碼生成全面取代,實際價值 有限",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -724,7 +724,7 @@
     "optionC": "零知識證明(Zero-knowledge Proofs);",
     "optionD": "聯邦學習(Federated Learning)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -738,7 +738,7 @@
     "optionC": "將測試聚焦於使用者介面互動與操作流程驗證,檢查系統表面功 能;",
     "optionD": "依靠使用者回饋與正式上線後的監控資料,作為修正依據",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -752,7 +752,7 @@
     "optionC": "圖轉文字後能完整保留所有上下文,對推理不造成影響;",
     "optionD": "Graph Prompting 僅能處理線性路徑,限制多分支探索",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -766,7 +766,7 @@
     "optionC": "提示內容難以有效分解,無法支援複雜任務拆解;",
     "optionD": "回饋機制通常僅針對局部片段,難以全面評估最終輸出品質",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -780,7 +780,7 @@
     "optionC": "在 No Code 平台中導入生成式 AI, 快速建立跨專案可重用的通用模 組,專注於提升開發速度;",
     "optionD": "在 No Code 平台中完全依賴生成式 AI 自動產生所有應用功能與流 程,不經人工設計或驗證",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -794,7 +794,7 @@
     "optionC": "AI Host →MCP Client → MCP Server →資料查詢→結果回傳 AI Host;",
     "optionD": "AI Host→MCP Server→MCP Client→資料查詢→結果回傳 AI Host",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -808,7 +808,7 @@
     "optionC": "Client Agent 發起任務,Remote Agent 執行並回傳結果;",
     "optionD": "Client Agent 與 Remote Agent 同時處理任務並同步處理結果",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -822,7 +822,7 @@
     "optionC": "增加模型參數數量;",
     "optionD": "優化 Fine-tuning 正確率",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -836,7 +836,7 @@
     "optionC": "拒絕回答,並要求提供更一致的輸入;",
     "optionD": "自動判斷並只選擇正確的資訊",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -850,7 +850,7 @@
     "optionC": "只執行事先假定的一條路徑,失敗就停止;",
     "optionD": "完全依靠 LLM 一次性推斷最優完整路徑",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -864,7 +864,7 @@
     "optionC": "可確保輸入模型的敏感資料不會傳輸給第三方,提升資料隱私和自 主控制;",
     "optionD": "以上皆是",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -878,7 +878,7 @@
     "optionC": "GitHub Copilot 利用靜態分析技術分析程式碼 , 根據邏輯流程推導 下一步應寫的程式碼;",
     "optionD": "GitHub Copilot 由OpenAI 的 Codex 模型提供技術支援,可即時在 開發者編輯程式碼時給出整行或整個函式建議",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -892,7 +892,7 @@
     "optionC": "向 量 資 料 庫 檢 索 (Vector Retrieval )+任務規劃器( Task Planner);",
     "optionD": "任務規劃器(Task Planner)+溫度參數(Temperature)設定",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -906,7 +906,7 @@
     "optionC": "利用生成對抗網路 (GAN) 生成不同風格文本 , 並透過人工篩選最終 答案;",
     "optionD": "採用規則式替換方法,替換回覆詞彙以符合不同風格要求。",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -920,7 +920,7 @@
     "optionC": "系統陷入無限對話循環,導致資源耗盡;",
     "optionD": "多個代理重複做同樣的任務,造成效率低落",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -934,7 +934,7 @@
     "optionC": "每日進行增量 Fine-tune,讓模型即時學習新文件內容,避免依賴 檢索;",
     "optionD": "保留語氣相關 Fine-tuning,僅透過檢索系統更新文件內容,不頻 繁改動模型",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -948,7 +948,7 @@
     "optionC": "優化微調語料,減少含糊描述;",
     "optionD": "提升檢索系統品質,確保取得的政策內容正確且最新",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -962,7 +962,7 @@
     "optionC": "查詢 API 回傳速度過慢,影響系統處理正確性;",
     "optionD": "LLM 未經醫療領域微調,難以正確理解專業性詞彙",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -976,7 +976,7 @@
     "optionC": "模型偏向生成內容而非分類,但此差異僅影響效率,不會造成誤診 風險;",
     "optionD": "模型可能生成與實際影像不符的診斷結論,導致誤判並引發醫療與 法律風險 答案 題 目",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -990,7 +990,7 @@
     "optionC": "1 → 3 → 2 → 4;",
     "optionD": "3 → 1 → 2 → 4",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -1004,7 +1004,7 @@
     "optionC": "模型過度依賴訓練語料中的常見報告範式,導致生成結果以樣板化 結構取代真正的推理;",
     "optionD": "模型因無法正確辨識報告中的頁碼與標題層級,才出現樣板化的結 果",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1018,7 +1018,7 @@
     "optionC": "要求模型將一段繁體中文翻譯成英文;",
     "optionD": "要求模型從表格中擷取所有城市的最高氣溫",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1032,7 +1032,7 @@
     "optionC": "優先使用雲端大型 API 模型快速部署,並根據使用數據持續調整;",
     "optionD": "投入資源自訓並私有化部署 LLM,並同步建立自動化風控機制",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1046,7 +1046,7 @@
     "optionC": "調整生成策略(如 Beam Search 或溫度參數) ,以提升輸出文字的 合理性;",
     "optionD": "專注於文字序列上下文的建模,只提升文字間的連貫性",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1060,7 +1060,7 @@
     "optionC": "降低生成溫度,以減少隨機性並提升風格一致性;",
     "optionD": "使用全連接神經網路對生成結果後期篩選",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1074,7 +1074,7 @@
     "optionC": "將語音轉文字後標註發言角色與主題邊界,結合語意分群進行動態 摘要;",
     "optionD": "將所有語音內容儲存為完整紀錄,提供事後人工摘要比對用",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1088,7 +1088,7 @@
     "optionC": "「請逐步分析顧客投訴的原因,並依照推理過程生成合適回覆」;",
     "optionD": "「請以正式的語氣回覆顧客的提問」",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1102,7 +1102,7 @@
     "optionC": "建立與外部即時行情來源同步的查詢模組,確保 AI 能即時擷取最 新金融數據;",
     "optionD": "增加訓練資料中模擬的金融危機與市場異常案例,以提升 AI 在特 殊情境下的表現能力",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1116,7 +1116,7 @@
     "optionC": "2 → 1 → 3 → 4;",
     "optionD": "1 → 4 → 3 → 2",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1130,7 +1130,7 @@
     "optionC": "強化模型的回覆審查流程,透過自動過濾與人工抽查結合,降低個 資外洩的機率;",
     "optionD": "設定 AI 的角色與回覆範圍,讓其專注於客服相關內容,避免回答 其他敏感議題",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1144,7 +1144,7 @@
     "optionC": "能將合規文件轉換為多種輸出形式 (如簡報 、 摘要或法規清單) , 以 符合不同決策層級需求;",
     "optionD": "具備根據歷史案例生成合規解釋的能力,協助新進員工快速理解法 規在實務上的應用",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1158,7 +1158,7 @@
     "optionC": "透過可視化建模介面,降低技術門檻並促進跨部門協作;",
     "optionD": "提供進階特徵工程能力,優化高維度數據的處理效率",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -1172,7 +1172,7 @@
     "optionC": "模型在不同病例語境下的泛化能力,確保不因個別樣本而偏差;",
     "optionD": "系統回應時間的穩定性,以支援醫療場域中可能的即時需求",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1186,7 +1186,7 @@
     "optionC": "客服系統能連續提供服務的運行時長;",
     "optionD": "AI 產生回答時用詞的多樣性與表達創意程度",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1200,7 +1200,7 @@
     "optionC": "隨機變化回覆內容,讓攻擊者難以預測回應行為以增加攻擊難度;",
     "optionD": "擴充與更新航班與票務資料來源,以提升模型的知識正確性與覆蓋 率",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1214,7 +1214,7 @@
     "optionC": "模型對訓練數據擬合過度,在未知數據上泛化能力不足;",
     "optionD": "後端資料庫因欄位定義或結構調整,導致特徵提取流程與原始設計 不一致",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1228,7 +1228,7 @@
     "optionC": "導入資料與結果的公平性檢測流程,並依合規規範調整模型或決策 邏輯;",
     "optionD": "減少訓練樣本數量,降低偏見被放大的可能性",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1242,7 +1242,7 @@
     "optionC": "情境一與情境二都適合 CoT;",
     "optionD": "情境一與情境二都適合 ToT",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1256,7 +1256,7 @@
     "optionC": "Graph Prompting 的生成速度通常更快,因此效率更高;",
     "optionD": "Graph Prompting 能捕捉非線性結構與上下文關聯,適合處理網絡 化資訊",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1270,7 +1270,7 @@
     "optionC": "範例覆蓋不足,使模型難以抽取跨領域的穩定模式;",
     "optionD": "範例資訊過於稀缺,模型缺乏應對不同輸入情境的能力",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1284,7 +1284,7 @@
     "optionC": "因為 RAG 已有檢索機制,因此無需額外蒸餾知識;",
     "optionD": "僅能依賴特定 API 供應商才能使用,無法在自建模型中實現",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1298,7 +1298,7 @@
     "optionC": "模型規模與基準測試結果完全無關,影響主要來自測試設計;",
     "optionD": "模型越大,Benchmark 結果可能提升,但幅度取決於訓練數據品質 與資源配置",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1312,7 +1312,7 @@
     "optionC": "RAG 常用於擴展知識庫內容,而 MCP 更著重於動態工具與 API 呼叫 的整合;",
     "optionD": "RAG 透過統一協議,提升回答相關性",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1326,7 +1326,7 @@
     "optionC": "MATH;",
     "optionD": "C-Eval",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -1340,7 +1340,7 @@
     "optionC": "確保生成的操作建議符合法規與產業安全規範;",
     "optionD": "完整重建並追蹤 AI 模型的全部推理過程",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1354,7 +1354,7 @@
     "optionC": "降低系統記憶體和硬體資源的負擔;",
     "optionD": "使模型在生成回覆時更具創造性與多樣化",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1368,7 +1368,7 @@
     "optionC": "以切分並過濾文件片段,減少上下文長度帶來的 Token 負擔;",
     "optionD": "透過調整生成階段的溫度參數,使模型在回覆時更穩定一致",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1382,7 +1382,7 @@
     "optionC": "將代理限制在既定流程內,避免其產生偏離設計腳本的行為;",
     "optionD": "作為代理在執行過程中的參考框架,用於組織決策步驟並支援任務 推理",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -1396,7 +1396,7 @@
     "optionC": "生成式語言建模(Text Generation) ,依據上下文持續產生新的內 容;",
     "optionD": "文本分類(Text Classification) ,針對輸入文本判斷情感、主題 或標籤 《以下空白》",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1410,7 +1410,7 @@
     "optionC": "整併多來源資料,以提升資料完整性與應用價值;",
     "optionD": "依資料保存政策延長原始資料留存期限,以利未來可能的分析需求",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1424,7 +1424,7 @@
     "optionC": "啟發式決策引擎(Heuristic Decision Engine);",
     "optionD": "感知器網路(Sensor Network)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1438,7 +1438,7 @@
     "optionC": "常用於探索資料的潛在結構或隱含模式;",
     "optionD": "模型主要學習輸入特徵與既定目標標記之間的對應關係",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1452,7 +1452,7 @@
     "optionC": "使用 One-hot 編碼(One-hot Encoding)將離群值轉換為類別特徵以改善數值穩 定性;",
     "optionD": "結合領域知識評估其合理性,再決定保留或修正",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1466,7 +1466,7 @@
     "optionC": "調整模型的損失函數(Loss Function)權重,使誤判少數類別時的懲罰提高;",
     "optionD": "以交叉驗證(Cross-validation)方式重新分割資料集,使各折資料類別比例一 致",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1480,7 +1480,7 @@
     "optionC": "先分割訓練資料(Training Data)和測試資料(Test Data) ,僅以訓練資料計算 統計量,再套用至測試資料;",
     "optionD": "僅對訓練資料(Training Data)進行標準化處理,測試資料(Test Data)保持原 始數值",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1494,7 +1494,7 @@
     "optionC": "One-hot 編碼(One-hot Encoding);",
     "optionD": "寬深模型(Wide and Deep)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1508,7 +1508,7 @@
     "optionC": "支援向量機(Support Vector Machine, SVM);",
     "optionD": "寬深模型(Wide and Deep)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1522,7 +1522,7 @@
     "optionC": "線性函數(Linear Function);",
     "optionD": "ReLU 函數(Rectified Linear Unit Function)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1536,7 +1536,7 @@
     "optionC": "K-近鄰演算法(K-Nearest Neighbors, KNN);",
     "optionD": "貝氏網路(Bayesian Network)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1550,7 +1550,7 @@
     "optionC": "調整語音轉文字結果;",
     "optionD": "自動標註摘要的關鍵字與主題標籤",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1564,7 +1564,7 @@
     "optionC": "生成對抗網路(Generative Adversarial Network, GAN);",
     "optionD": "圖卷積網路(Graph Convolutional Network, GCN)",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -1578,7 +1578,7 @@
     "optionC": "該服務是否為 AI 自動完成;",
     "optionD": "該服務是否提供替代方案",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -1592,7 +1592,7 @@
     "optionC": "以 AI 模型融合即時氣象資料與乘客消費行為特徵,推薦會員升級優惠方案— 智慧醫療;",
     "optionD": "利用 AI 分析社群媒體互動以提升臨床診斷準確度—金融服務業",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1606,7 +1606,7 @@
     "optionC": "用 XML 標註的產品目錄;",
     "optionD": "儲存在純文字檔案中的客服對話紀錄",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1620,7 +1620,7 @@
     "optionC": "百分位數(Percentile)主要用於衡量資料在整體分布中的相對位置;",
     "optionD": "平均值(Mean)適合描述偏態且包含離群值(Outliers)的資料",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1634,7 +1634,7 @@
     "optionC": "比較各產品類別的年度銷售總額;",
     "optionD": "在地圖上標示各縣市加盟店的地理分布位置",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1648,7 +1648,7 @@
     "optionC": "4 次;",
     "optionD": "5 次",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1662,7 +1662,7 @@
     "optionC": "重新分群狀態資料以識別決策類型;",
     "optionD": "建立正確決策標籤進行誤差修正",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1676,7 +1676,7 @@
     "optionC": "提高訓練速度,使模型更快完成學習;",
     "optionD": "僅保留模型表現較好的訓練資料",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1690,7 +1690,7 @@
     "optionC": "決策樹(Decision Tree);",
     "optionD": "擴散模型(Diffusion Model)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1704,7 +1704,7 @@
     "optionC": "採用變分自編碼器(Variational Autoencoder, V AE)學習正常資料分佈;",
     "optionD": "使用生成對抗網路(Generative Adversarial Network, GAN)直接預測異常標籤",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1718,7 +1718,7 @@
     "optionC": "批次推論因計算資源需求高,僅適用於影像類模型;即時推論則主要應用於結 構化資料模型;",
     "optionD": "即時推論為確保回應速度,通常限制為單筆資料輸入;批次推論則可支援同步 多筆資料即時回傳",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1732,7 +1732,7 @@
     "optionC": "依據品質評估結果,調整模型生成策略,使其輸出更符合偏好導向的行為表 現;",
     "optionD": "以未標註語料為主進行長週期表示學習訓練,以提升模型基礎語言建模能力",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1746,7 +1746,7 @@
     "optionC": "Batching 的效益主要來自降低記憶體使用量,對於吞吐量(Throughput)與延 遲表現影響有限;",
     "optionD": "Batching 在低併發(Concurrency)請求下,仍能明顯提升系統效能",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1760,7 +1760,7 @@
     "optionC": "後處理模型解釋(post-hoc) :對已訓練模型提供外部解釋 ;",
     "optionD": "代理模型技術(Surrogate Model) :訓練另一個簡單模型來完全取代原黑盒模型 進行推論",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1774,7 +1774,7 @@
     "optionC": "在單一預測結果中,各輸入特徵對最終輸出所產生的貢獻分配;",
     "optionD": "透過調整特徵權重,使模型在推論階段降低計算複雜度",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1788,7 +1788,7 @@
     "optionC": "分析在模型不變的前提下,客戶申請資料變動對授信決策結果的影響;",
     "optionD": "依據客戶輪廓與行為資料,推薦最適合的金融商品以提升交叉銷售",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -1802,7 +1802,7 @@
     "optionC": "評估在不同模型參數設定下,預測結果的穩定性變化;",
     "optionD": "比較不同模型架構在測試資料上的泛化能力差異",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1816,7 +1816,7 @@
     "optionC": "強化式學習;",
     "optionD": "非監督式學習的關聯規則挖掘",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1830,7 +1830,7 @@
     "optionC": "非監督式學習(Unsupervised Learning);",
     "optionD": "強化式學習(Reinforcement Learning)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1844,7 +1844,7 @@
     "optionC": "影像分割,精確標示出煙霧的像素區域;",
     "optionD": "人臉辨識,識別煙霧來源",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1858,7 +1858,7 @@
     "optionC": "全連接神經網路(Fully Connected Neural Network, FCNN) ,增加隱藏層數量;",
     "optionD": "長短期記憶網路(Long Short-Term Memory, LSTM) ,改善RNN 的長期記憶問 題",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1872,7 +1872,7 @@
     "optionC": "使用雲端 AutoML 平台進行自動化模型訓練;",
     "optionD": "購買現成的詐欺偵測軟體套件直接部署",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -1886,7 +1886,7 @@
     "optionC": "對具識別風險的資料欄位進行轉換處理,並移除直接識別資訊;",
     "optionD": "僅將資料加密後提供,確保資料在傳輸過程中的安全性",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -1900,7 +1900,7 @@
     "optionC": "通用人工智慧(Artificial General Intelligence, AGI);",
     "optionD": "超級人工智慧(Artificial Superintelligence, ASI)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1914,7 +1914,7 @@
     "optionC": "調整資料格式標準,以降低跨來源整合複雜度;",
     "optionD": "增加資料驗證與清理機制,以提升資料品質穩定性",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1928,7 +1928,7 @@
     "optionC": "語音識別(Speech Recognition);",
     "optionD": "推薦系統(Recommendation System)",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1942,7 +1942,7 @@
     "optionC": "在詐欺交易分析中,模型透過錯誤判斷所產生的損失作為回饋訊號,持續調整 策略—監督式學習(Supervised Learning);",
     "optionD": "在股價資料分析中,將歷史價格變動模式劃分為若干趨勢型態,且未使用人工 標註—非監督式學習(Unsupervised Learning)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -1956,7 +1956,7 @@
     "optionC": "準確率(Accuracy);",
     "optionD": "判定係數(R², Coefficient of Determination)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -1970,7 +1970,7 @@
     "optionC": "透過增加注意力計算的並行程度,使模型可同時處理更多注意力頭部;",
     "optionD": "透過將注意力結果暫存於高速快取記憶體,以避免重複計算造成延遲",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1984,7 +1984,7 @@
     "optionC": "建立固定法規問答對照表,以規則化方式優先回應常見問題;",
     "optionD": "導入可支援增量更新的索引管理方式,使異動文件可即時反映於檢索結果",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -1998,7 +1998,7 @@
     "optionC": "1、3、6;",
     "optionD": "2、3、4",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2012,7 +2012,7 @@
     "optionC": "One-hot 編碼(One-hot Encoding);",
     "optionD": "隨機重抽樣(Random Resampling)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2026,7 +2026,7 @@
     "optionC": "調整模型中的啟動函數設定,以改善訓練過程的穩定性;",
     "optionD": "簡化模型結構,以降低模型過度擬合的可能性",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2040,7 +2040,7 @@
     "optionC": "Variety;",
     "optionD": "Veracity",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -2054,7 +2054,7 @@
     "optionC": "預測客戶是否可能流失;",
     "optionD": "為語音內容轉換後的文字進行逐詞標註",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2068,7 +2068,7 @@
     "optionC": "根據倉庫監視器影像,自動辨識貨架是否缺貨並標示缺貨區域位置;",
     "optionD": "依據車隊 GPS 路徑點的連續軌跡,預測下一段可能行駛路線",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2082,7 +2082,7 @@
     "optionC": "重新蒐集大量影像並進行完整人工標註;",
     "optionD": "採用遷移學習(Transfer Learning) ,利用既有預訓練模型進行調整",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2096,7 +2096,7 @@
     "optionC": "假陽性率(False Positive Rate);",
     "optionD": "ROC-AUC 曲線",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2110,7 +2110,7 @@
     "optionC": "降低模型參數規模以簡化決策邏輯;",
     "optionD": "提高推薦結果的隨機性以增加多樣性",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2124,7 +2124,7 @@
     "optionC": "梯度凍結(Gradient Freezing);",
     "optionD": "低秩適配(Low-Rank Adaptation)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2138,7 +2138,7 @@
     "optionC": "是否支援彈性介面設計與多角色權限管理;",
     "optionD": "是否整合流程觸發與跨系統通知功能",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2152,7 +2152,7 @@
     "optionC": "比較不同回覆內容的語言品質;",
     "optionD": "分析單次互動回覆的反應速度表現",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2166,7 +2166,7 @@
     "optionC": "基於 Transformer 架構的自迴歸模型(Autoregressive Model);",
     "optionD": "生成對抗網路(Generative Adversarial Network, GAN)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2180,7 +2180,7 @@
     "optionC": "用於追蹤生成內容的內部反向影像與音訊搜尋工具;",
     "optionD": "平台對外開放的實時來源驗證介面",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2194,7 +2194,7 @@
     "optionC": "平台主要支援應用快速開發,資料治理仍需完全仰賴外部系統;",
     "optionD": "平台透過自動化設定機制,可顯著降低治理與合規管理需求",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -2208,7 +2208,7 @@
     "optionC": "雲端部署通常比邊緣部署更容易出現延遲;",
     "optionD": "邊緣裝置通常受限於運算能力與可用資源",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2222,7 +2222,7 @@
     "optionC": "Prompt 設計無法引導模型擷取共通特徵;",
     "optionD": "模型推理能力不足以完成分類任務",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2236,7 +2236,7 @@
     "optionC": "停用生成模型以避免延遲問題;",
     "optionD": "使小型模型學習大型模型行為,以降低推論成本",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2250,7 +2250,7 @@
     "optionC": "僅導入 No-Code 平台,同時滿足高階模型建立與分析需求;",
     "optionD": "僅導入 AutoML,以兼顧介面調整與模型訓練",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2264,7 +2264,7 @@
     "optionC": "RAG 必須依賴向量資料庫;MCP 不需任何外部整合;",
     "optionD": "RAG 屬標準化通訊協議;MCP 屬資料檢索技術",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2278,7 +2278,7 @@
     "optionC": "減少模型執行時的記憶體使用量,以提升系統穩定性;",
     "optionD": "讓模型在生成回覆時具備更高的創意發揮空間",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2292,7 +2292,7 @@
     "optionC": "將表格資料隨機切割後分段輸入;",
     "optionD": "直接提供原始表格內容以保留完整資訊",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2306,7 +2306,7 @@
     "optionC": "具備跨模態處理能力,可同時理解文字與影像內容;",
     "optionD": "能利用對話歷史、任務狀態調整行為與決策",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -2320,7 +2320,7 @@
     "optionC": "限制代理(Agent)僅能依固定流程執行,以降低行為不確定性;",
     "optionD": "定義代理(Agent)可參考的任務分解與決策路徑結構",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -2334,7 +2334,7 @@
     "optionC": "將推論任務改由用戶端設備分擔,以降低伺服器負載壓力;",
     "optionD": "使用 FTP 協議傳輸請求與回應,以減少服務通訊負擔",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -2348,7 +2348,7 @@
     "optionC": "Anthropic Claude 的程式碼建議並非即時生成,而是從事先整理的已知解答資料 庫中檢索而得;",
     "optionD": "ChatGPT 內建完整的編譯器,可在輸出程式碼前自動編譯並更正所有語法與邏 輯錯誤",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -2362,7 +2362,7 @@
     "optionC": "將生成程式碼納入審查、重構與安全測試流程;",
     "optionD": "限制開發者修改 AI 生成之程式碼架構,以維持一致性",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2376,7 +2376,7 @@
     "optionC": "即時語音客服與互動式 AI 代理;",
     "optionD": "以高一致性為優先的法規文件自動摘要",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2390,7 +2390,7 @@
     "optionC": "「Agent-to-Agent」的代理通訊協議;",
     "optionD": "支援 Agents 的建構、工具整合與任務流程開發",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -2404,7 +2404,7 @@
     "optionC": "要求所有影片輸出時必須附帶至少 10 秒的免責聲明片段;",
     "optionD": "使用 SynthID 技術在每一幀(frame)影片中嵌入不可見的數位浮水印",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2418,7 +2418,7 @@
     "optionC": "兩者都是鑑別式 AI;",
     "optionD": "兩者都是生成式 AI",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2432,7 +2432,7 @@
     "optionC": "綜合 API 調用、維護人力與基礎設施等直接成本進行評估,共約 28 萬元;",
     "optionD": "除直接成本外,並考量訓練、系統整合與資安合規等相關支出",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -2446,7 +2446,7 @@
     "optionC": "每月節省成本 28,040 元,系統整合成本約 8 個月回收;",
     "optionD": "每月節省成本 25,000 元,系統整合成本約 8 個月回收",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -2460,7 +2460,7 @@
     "optionC": "運用 RAG 檢索增強生成技術結合歷史案例資料庫;",
     "optionD": "直接使用 ChatGPT 的基礎模型進行分析",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2474,7 +2474,7 @@
     "optionC": "採購現成的品質管理軟體,直接導入使用;",
     "optionD": "使用 Excel 巨集搭配人工作業處理檢測結果",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2488,7 +2488,7 @@
     "optionC": "AI 模型訓練階段使用 Token 數量所需的 GPU 記憶體成本;",
     "optionD": "模型推理過程中的 Token 使用量統計",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2502,7 +2502,7 @@
     "optionC": "使用 Low-Code 平台,結合視覺化拖拉與少量程式碼;",
     "optionD": "直接購買現成的農業管理軟體,不進行客製化",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2516,7 +2516,7 @@
     "optionC": "不需任何範例輸入,即可完成新任務推論;",
     "optionD": "僅適用於自然語言處理任務,對其他模態效果有限",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2530,7 +2530,7 @@
     "optionC": "採用 RAG 技術,將農場文件建立向量資料庫,結合大語言模型生成回答;",
     "optionD": "使用少樣本學習(Few-shot Learning) ,在提示詞中提供3-5 個病害案例",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2544,7 +2544,7 @@
     "optionC": "著重資料處理與轉換,模型訓練仍需外部工具完成;",
     "optionD": "多數僅適用於特定大數據框架(如 Spark)的訓練流程",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2558,7 +2558,7 @@
     "optionC": "傳統程式開發 × 自建深度學習模型;",
     "optionD": "試算表工具 × 手動資料標記分析",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2572,7 +2572,7 @@
     "optionC": "部門未建立共用的資料分析呈現標準;",
     "optionD": "系統整合與自動化能力尚未完善",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2586,7 +2586,7 @@
     "optionC": "Decoder-only 架構主要依賴外部知識檢索,Encoder–Decoder 則不需要;",
     "optionD": "Encoder–Decoder 架構僅適用於翻譯任務,Decoder-only 架構較適合對話任務",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2600,7 +2600,7 @@
     "optionC": "Graph Prompting,以結構化方式呈現條件與關聯;",
     "optionD": "Zero-shot Prompting,避免範例影響模型判斷",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2614,7 +2614,7 @@
     "optionC": "透過 Prompt Engineering 控制回覆風格,並以 RAG 引入最新商品與活動資訊;",
     "optionD": "持續進行增量 Fine-tuning,以確保活動資訊同步更新",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2628,7 +2628,7 @@
     "optionC": "制定跨部門使用規範,與長期治理框架;",
     "optionD": "評估系統整合可行性與技術限制",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2642,7 +2642,7 @@
     "optionC": "將資料集中於加密儲存環境,並加強系統存取控管;",
     "optionD": "僅提供必要資料或數據欄位與去識別化策略,減少模型接觸可識別個資",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2656,7 +2656,7 @@
     "optionC": "提升模型推論速度與降低回應延遲;",
     "optionD": "降低 prompt 設計複雜度並取代訓練流程",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2670,7 +2670,7 @@
     "optionC": "在推論階段加入輸出過濾規則;",
     "optionD": "調整模型決策閾值(Decision Threshold)以降低預測差異",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2684,7 +2684,7 @@
     "optionC": "零知識證明(Zero-knowledge Proof);",
     "optionD": "資料匿名化(Data Anonymization)",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2698,7 +2698,7 @@
     "optionC": "可直接減少模型訓練與維運所需資源投入;",
     "optionD": "可避免模型輸出偏差與幻覺(Hallucination)問題",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2712,7 +2712,7 @@
     "optionC": "優化系統效能 → 強化語音模型 → 優化語言模型與知識補充 → 調整生成參 數;",
     "optionD": "強化語音模型 → 優化系統效能 → 優化語言模型與知識補充 → 調整生成參 數",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2726,7 +2726,7 @@
     "optionC": "「請將任務拆為三個步驟:資料整理 → 重點摘要 → 建議產出。」;",
     "optionD": "「請逐步說明你的判斷依據與推理過程,最後再給出結論。」",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2740,7 +2740,7 @@
     "optionC": "自行訓練並私有化部署模型,同時建立存取控管與稽核機制;",
     "optionD": "先驗證模型效益,再逐步補強合規與資安架構",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2754,7 +2754,7 @@
     "optionC": "模型對不同設備品牌資料格式的轉換能力;",
     "optionD": "異常分析報告的視覺化呈現與介面易讀性",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2768,7 +2768,7 @@
     "optionC": "資料統計特徵隨時間改變,影響模型推論效果;",
     "optionD": "系統資料結構調整,造成特徵欄位錯置",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2782,7 +2782,7 @@
     "optionC": "將測試重點放在使用者介面操作,確認操作流程是否順暢;",
     "optionD": "上線後再透過使用者回饋與報表監控系統行為,進行修正",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2796,7 +2796,7 @@
     "optionC": "在生成後對模型輸出進行人工審查,並依偏差情況修正結果;",
     "optionD": "僅允許高階主管操作系統,透過人員篩選控制生成結果",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2810,7 +2810,7 @@
     "optionC": "語音辨識結合影像辨識,將選舉造勢影片轉換為可分析的文字資料,並進行 內容整理與主題歸納;",
     "optionD": "推薦系統結合社群圖譜分析,針對個別使用者預測其投票選擇",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2824,7 +2824,7 @@
     "optionC": "強化學習(Reinforcement Learning)適合應用於路線規劃,模型透過反覆嘗 試與環境回饋,逐步找出最佳配送策略;",
     "optionD": "非監督式學習(Unsupervised Learning)可用於異常包裹偵測,並能在缺乏標 註資料的情況下,準確判斷每筆資料是否屬於特定異常類別",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2838,7 +2838,7 @@
     "optionC": "異常偵測(Anomaly Detection);",
     "optionD": "診斷性分析(Diagnostic Analytics)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2852,7 +2852,7 @@
     "optionC": "運用生成對抗網路模擬極端市場情境,預先產出各類黑天鵝事件的應對策 略;",
     "optionD": "透過推薦系統技術,根據投資人歷史交易行為推薦最適合的投資組合標的",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -2866,7 +2866,7 @@
     "optionC": "進行偏誤影響評估並建立可解釋與申訴機制;",
     "optionD": "因尚無大量申訴,暫不調整現行制度",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -2880,7 +2880,7 @@
     "optionC": "效率性(Efficiency);",
     "optionD": "可靠性(Reliability)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2894,7 +2894,7 @@
     "optionC": "僅使用公司內部的新聞稿與公告進行訓練,確保資料來源可控且符合企業立 場;",
     "optionD": "限制模型僅能產出固定格式的內容,從輸出端約束模型避免生成不當資訊",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -2908,7 +2908,7 @@
     "optionC": "說明當消費者對 AI 核保結果有異議時,是否提供人工複核或申訴管道;",
     "optionD": "告知消費者本次核保審查結果係由 AI 系統自動完成,非人工逐案審核",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -2922,7 +2922,7 @@
     "optionC": "①違反公平性、②違反透明性、③違反問責性;",
     "optionD": "①違反透明性、②違反公平性、③違反隱私性",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -2936,7 +2936,7 @@
     "optionC": "Velocity 與 Value,因為需即時判斷資料是否具有分析價值;",
     "optionD": "V olume與 Value,因為需從大量資料中篩選出有用資訊",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2950,7 +2950,7 @@
     "optionC": "以性別作為感染風險的代理特徵,會強化對特定族群的歧視性標籤,違反公 平性原則;",
     "optionD": "性別特徵與感染風險之間的統計相關性有限,可能降低模型預測效能",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -2964,7 +2964,7 @@
     "optionC": "ERP 訂單資料為結構化、感測器數值為非結構化、維修文字描述為半結構 化;",
     "optionD": "三者皆屬結構化資料,因為都可以轉換為數值格式後進行分析",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -2978,7 +2978,7 @@
     "optionC": "Target Encoding;",
     "optionD": "Label Encoding",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -2992,7 +2992,7 @@
     "optionC": "k-fold 交叉驗證的折數設定過少,應改為 10-fold 以提升驗證穩定性;",
     "optionD": "k-fold 交叉驗證僅適用於分類問題,不適合電力需求這類連續數值預測任務",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3006,7 +3006,7 @@
     "optionC": "K 近鄰演算法(K-Nearest Neighbors);",
     "optionD": "決策樹(Decision Tree)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3020,7 +3020,7 @@
     "optionC": "彙整企業各部門的營運數據,建立儀表板供管理層追蹤關鍵績效指標 (KPI)的變化;",
     "optionD": "從設備感測資料中,即時偵測出與正常運作模式顯著偏離的訊號,以預警可 能發生的故障",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3034,7 +3034,7 @@
     "optionC": "將資料彙總為每日各路線總乘客數統計;",
     "optionD": "將卡號替換為隨機編號,且不保留任何對應關係",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -3048,7 +3048,7 @@
     "optionC": "填補整份資料的平均值;",
     "optionD": "直接刪除包含遺漏值的時間點",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3062,7 +3062,7 @@
     "optionC": "準確率(Accuracy);",
     "optionD": "F1 分數(F1-Score)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3076,7 +3076,7 @@
     "optionC": "將資料拆分為多個部分分批傳送,降低單次資料外洩風險;",
     "optionD": "改用離線備援方式進行跨國資料交換,以降低網路攻擊風險",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3090,7 +3090,7 @@
     "optionC": "深度學習透過多層神經網路,能自動從大量資料中學習抽象特徵;",
     "optionD": "深度學習模型通常不需要大量資料即可達到良好效果,適合資料量有限的情 境",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3104,7 +3104,7 @@
     "optionC": "自動駕駛系統根據操作結果的回饋持續調整決策策略,屬於非監督式學習 (Unsupervised Learning);",
     "optionD": "使用者行為分析中,依據瀏覽與點擊模式將使用者分群,且未使用標註資 料,屬於非監督式學習(Unsupervised Learning)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3118,7 +3118,7 @@
     "optionC": "F1 分數(F1 Score);",
     "optionD": "召回率(Recall)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3132,7 +3132,7 @@
     "optionC": "梯度爆炸與消失(Vanishing and Exploding Gradients);",
     "optionD": "過擬合與欠擬合(Overfitting and Underfitting)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3146,7 +3146,7 @@
     "optionC": "卷積神經網路(CNN);",
     "optionD": "生成式對抗網路(GAN)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3160,7 +3160,7 @@
     "optionC": "非監督式學習(Unsupervised Learning) ,對全部120 萬筆資料進行自動分 群,再由專家事後人工確認各群所代表的損耗類型;",
     "optionD": "強化學習(Reinforcement Learning) ,讓模型在每次預測後依據實際損耗結果 作為回饋訊號,持續調整損耗預警策略",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3174,7 +3174,7 @@
     "optionC": "丙;",
     "optionD": "甲與丙",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3188,7 +3188,7 @@
     "optionC": "增加模型隱藏層的非線性能力,以提升分類精度上限;",
     "optionD": "降低不同批次輸入造成的內部特徵分布變動,使梯度更新更穩定",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3202,7 +3202,7 @@
     "optionC": "針對數學應用題或邏輯謎題,逐步推導出正確解答;",
     "optionD": "分析商品圖片的外觀特徵,自動辨識類別與品項",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3216,7 +3216,7 @@
     "optionC": "不同版本合約之間的文字差異,用以標示新增或修改的條款位置;",
     "optionD": "模型在訓練資料中學習到的高頻詞彙,反映常見的風險相關用語",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3230,7 +3230,7 @@
     "optionC": "PDP 僅能用於單一特徵分析,無法同時考慮多個特徵的影響;",
     "optionD": "PDP 僅呈現整體趨勢,無法判斷單一批次的原因",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3244,7 +3244,7 @@
     "optionC": "一種獨立訓練的生成式模型,用於輔助預測;",
     "optionD": "用於擬合原黑箱模型在目標實例附近的預測行為",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3258,7 +3258,7 @@
     "optionC": "採用生成對抗網路(GAN) ,透過兩個模型互相比較來提升影像品質;",
     "optionD": "採用卷積神經網路(CNN) ,直接進行影像轉換",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3272,7 +3272,7 @@
     "optionC": "CLIP 使用圖像與文字配對資料,DINO 使用未標註圖像資料;",
     "optionD": "CLIP 使用未標註圖像資料,DINO 使用圖像與文字配對資料",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3286,7 +3286,7 @@
     "optionC": "Transformer 在長序列處理時效率下降,但仍可完整處理所有輸入內容;",
     "optionD": "每次推理後 Transformer 都需重新訓練才能記住新的資訊",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3300,7 +3300,7 @@
     "optionC": "模型架構;",
     "optionD": "激活函數(Activation Function)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3314,7 +3314,7 @@
     "optionC": "部分依賴圖(Partial Dependence Plot, PDP);",
     "optionD": "顯著性圖(Saliency Map)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3328,7 +3328,7 @@
     "optionC": "半監督式學習(Semi-supervised Learning)的異常偵測,辨識偏離正常分布的 評論行為;",
     "optionD": "強化學習(Reinforcement Learning) ,透過回饋機制優化評論判斷策略",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3342,7 +3342,7 @@
     "optionC": "鑑別式模型(Discriminative Model);",
     "optionD": "自迴歸模型(Autoregressive Model)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3356,7 +3356,7 @@
     "optionC": "生成對抗網路(GAN);",
     "optionD": "隨機森林(Random Forest)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3370,7 +3370,7 @@
     "optionC": "在高維度且樣本數相對有限的情境下表現良好,但當訓練資料量龐大時運算 成本會顯著上升;",
     "optionD": "具備強大的特徵自動萃取能力,特別適合影像與語音等需要逐層抽象化處理 的複雜任務",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3384,7 +3384,7 @@
     "optionC": "當某筆貸款申請被模型拒絕時,分析該筆資料中各項因素與結果之間的關 聯;",
     "optionD": "監控並優化推薦系統的回應速度與系統效能,以提升整體使用體驗",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3398,7 +3398,7 @@
     "optionC": "各特徵在所有客戶資料中對整體預測準確度的影響程度;",
     "optionD": "各特徵在模型中被使用的頻率",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3412,7 +3412,7 @@
     "optionC": "推理延遲較高且運算資源消耗龐大,每次請求成本遠高於小型模型,需在模 型效能與營運成本之間審慎權衡;",
     "optionD": "模型會依任務複雜度自動調整運算資源配置,因此不需特別考量推理成本",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3426,7 +3426,7 @@
     "optionC": "長短期記憶網路(LSTM) ,適合處理長期依賴;",
     "optionD": "多層感知機(MLP) ,將輸入資料轉換為數值後進行分類",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3440,7 +3440,7 @@
     "optionC": "將重複的互動經驗轉化為可重複使用的明確技能模組;",
     "optionD": "透過檢索外部知識來改善模型回應品質",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3454,7 +3454,7 @@
     "optionC": "梯度消失(Vanishing Gradient);",
     "optionD": "模型收斂速度(Convergence Rate)",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3468,7 +3468,7 @@
     "optionC": "甲為模型過擬合(Overfitting) 、乙為資料漂移(Data Drift);",
     "optionD": "甲與乙均屬概念漂移(Concept Drift) ,因為兩者都導致模型預測準確率下降",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3482,7 +3482,7 @@
     "optionC": "模擬攻擊資料可使模型自動轉為生成式架構;",
     "optionD": "將模擬攻擊納入訓練,可提升模型對未知攻擊的辨識能力",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3496,7 +3496,7 @@
     "optionC": "採用 Fine-tuning 較為適合,因為模型經過內規語料訓練後,回應品質會優於 透過 RAG 生成的答案;",
     "optionD": "兩者皆可達成需求,差異僅在於建置成本高低,與系統能否即時反映更新內 容無關",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3510,7 +3510,7 @@
     "optionC": "兩者效果相同,差異僅在於系統複雜度,應優先選擇建置較簡單的方案甲;",
     "optionD": "可透過預先設定固定分類規則的方式處理報銷單據,以提升處理效率並降低 系統複雜度",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3524,7 +3524,7 @@
     "optionC": "迭代/迴圈(Iterator) ,逐筆處理多筆資料並依序執行流程;",
     "optionD": "陣列聚合器(Array Aggregator) ,將多筆資料整合後再進行後續處理",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3538,7 +3538,7 @@
     "optionC": "改用具備更多參數的大型多模態模型,以強化跨輪對話的理解能力;",
     "optionD": "為伺服器增加記憶體容量,擴充系統可儲存的對話快取空間",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3552,7 +3552,7 @@
     "optionC": "Token 的數量會影響模型的輸入輸出長度與計費,而上下文長度受限於模型 可處理的最大 Token 數量;",
     "optionD": "Token 只影響模型的運算速度,不影響 API 的使用成本",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3566,7 +3566,7 @@
     "optionC": "系統運作過程中較容易發生資安漏洞,導致資料外洩風險提高;",
     "optionD": "企業在未來更換系統時,將因資料與功能難以轉移而高度依賴原平台",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3580,7 +3580,7 @@
     "optionC": "平台是否內建將圖形化流程還原為原始程式碼的編譯工具,以便未來自行維 護;",
     "optionD": "平台是否採用封閉式架構設計,以降低外部系統整合所帶來的安全風險",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3594,7 +3594,7 @@
     "optionC": "停止使用 No-Code/Low-Code 工具,改採傳統開發模式;",
     "optionD": "限制 AI 應用僅能用於單一部門內部使用",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -3608,7 +3608,7 @@
     "optionC": "你在餐廳留下聯絡方式並設定偏好條件,當有符合條件的空位釋出時,餐廳 會依照事先約定方式直接將資訊傳送給你;",
     "optionD": "你加入餐廳的會員系統,餐廳會定期寄送電子報,內容包含近期優惠與部分 訂位統計資訊",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3622,7 +3622,7 @@
     "optionC": "導入具流程自動化功能的 SaaS 平台,並進行系統整合與客製化設定;",
     "optionD": "使用試算表與簡易腳本輔助記錄與通知,逐步優化現有人工流程",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3636,7 +3636,7 @@
     "optionC": "Low-Code 底層封裝通用框架,在毫秒級延遲與超高吞吐量(Throughput)的 極限效能場景中,難以進行深度底層優化;",
     "optionD": "Low-Code 平台無法建立即時更新的使用者介面,無法顯示動態報價資訊",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -3650,7 +3650,7 @@
     "optionC": "AutoML 僅適用於文字情緒分析,若應用於其他預測任務需重新開發系統;",
     "optionD": "AutoML 產出的模型無法直接應用於實務場景,仍需完全重寫程式才能使用",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3664,7 +3664,7 @@
     "optionC": "交叉熵損失(Cross-Entropy Loss) ,用於衡量模型預測機率與實際標籤之間的 差異;",
     "optionD": "F1 分數(F1 Score) ,綜合評估搜尋結果的精確率與召回率",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3678,7 +3678,7 @@
     "optionC": "Low-Code 平台因具備完整的視覺化與流程控制,較適合開發穩定且可維護 的系統;Vibe Coding 則較適用於快速原型開發,難以支援結構複雜的正式應用 系統;",
     "optionD": "Vibe Coding 透過自然語言驅動 AI 生成客製化程式碼,彈性較高但產出品質 高度依賴提示詞的描述精準度;Low-Code 平台則透過預設元件組合快速建構, 上限受限於平台本身支援的功能範疇",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3692,7 +3692,7 @@
     "optionC": "著重於將需求轉換為系統設計與架構規劃,程式碼撰寫與整合仍主要由開發 者負責,較少直接介入實際開發流程;",
     "optionD": "工具主要負責輔助開發者撰寫與優化程式碼,實際的測試、建置與版本控管 流程仍需由開發者手動執行",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3706,7 +3706,7 @@
     "optionC": "RFT 與 SFT 在資料需求上本質相同,主要差異僅在訓練效率,資料量不影響 兩者適用性;",
     "optionD": "RFT 可直接從未標註的診斷資料中自動產生正確標註,因此在資料有限時可 完全取代 SFT",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3720,7 +3720,7 @@
     "optionC": "可透過圖形化介面讓非技術人員操作;",
     "optionD": "能處理大量結構化資料並進行批次運算",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3734,7 +3734,7 @@
     "optionC": "在正式庭審中代替律師進行言詞答辯,並即時調整辯護策略;",
     "optionD": "分析嫌疑人的歷史行為模式,預測其未來可能再犯的時間與地點供執法單位 參考",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3748,7 +3748,7 @@
     "optionC": "優先提升模型回應速度;",
     "optionD": "優先保留原文逐字精確性",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3762,7 +3762,7 @@
     "optionC": "結合檢索與生成機制,仍屬生成式 AI 應用範疇;",
     "optionD": "屬於預測分析系統,主要進行結果推估",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3776,7 +3776,7 @@
     "optionC": "提示詞快取(Prompt Caching) ,將常用文件內容快取於提示中,使模型可重 複使用既有資訊並降低延遲;",
     "optionD": "透過 MCP(Model Context Protocol)工具整合,讓模型在推理時即時存取並 整合最新的外部文件內容",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3790,7 +3790,7 @@
     "optionC": "依指令將影像中特定元素替換為其他物件;",
     "optionD": "依圖像內容自動判斷商品銷售數據並生成分析報表",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3804,7 +3804,7 @@
     "optionC": "依案件複雜度動態設定模型在推理過程中可使用的最大思考資源上限(如 Token 預算) ,以平衡推理深度與成本效率;",
     "optionD": "在提示詞(Prompt)中增加更多說明與範例內容,以提升模型對複雜案件的 理解能力",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -3818,7 +3818,7 @@
     "optionC": "將記憶整理成重點內容,與目前輸入一起提供給模型作為額外參考;",
     "optionD": "不使用記憶模組,而是單純增加模型可處理的文字長度",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3832,7 +3832,7 @@
     "optionC": "可依提示生成多樣化文本內容;",
     "optionD": "可在執行過程中調整策略以達成目標",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3846,7 +3846,7 @@
     "optionC": "根據使用者問題依既定流程進行多步資料查詢與整理,並產出整合回覆;",
     "optionD": "分析某新創公司的融資狀況,AI 需自行判斷資訊是否足夠並調整查詢方向",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3860,7 +3860,7 @@
     "optionC": "Self-consistency;",
     "optionD": "Zero-shot Learning",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3874,7 +3874,7 @@
     "optionC": "解碼器(Decoder)先生成完整回覆句子,再由編碼器(Encoder)進行語意 修正;",
     "optionD": "解碼器(Decoder)先產生多個候選回覆句子,再從中選擇語意最適合的一句 作為輸出",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3888,7 +3888,7 @@
     "optionC": "在系統初始化時設定嚴格的系統提示並限制敏感資訊回應,但未搭配其他輸 入與輸出層防護機制;",
     "optionD": "採用多層防禦架構,整合輸入驗證、輸出行為監控、系統提示保護與最小權 限控管機制",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3902,7 +3902,7 @@
     "optionC": "先產生多張獨立靜態影像,再依序串接成影片;",
     "optionD": "使用生成對抗網路(GAN)從隨機向量一次生成完整影片",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "機器學習概念",
     "explanation": ""
   },
   {
@@ -3916,7 +3916,7 @@
     "optionC": "增加知識庫文件數量,以提升查詢涵蓋範圍;",
     "optionD": "以模型生成取代檢索機制,直接產生答案",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3930,7 +3930,7 @@
     "optionC": "全部使用 Perplexity 處理影像生成和文件撰寫;",
     "optionD": "全部使用 Stable Diffusion 處理影像生成和文件撰寫",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3944,7 +3944,7 @@
     "optionC": "AI 程式設計助手能根據程式碼上下文與註解提供智慧化建議,但生成內容仍 需開發者審查與測試後採用;",
     "optionD": "AI 程式設計助手通常依賴雲端模型運作,在部分受限環境中部署可能受限",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -3958,7 +3958,7 @@
     "optionC": "少樣本提示(Few-Shot Prompting);",
     "optionD": "檢索增強生成(Retrieval-Augmented Generation, RAG)",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3972,7 +3972,7 @@
     "optionC": "兩者本質相同,差異僅在於例子提供的時機;",
     "optionD": "採用夠強大的預訓練模型後,兩種方法皆已無實質效益,不需額外考量",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -3986,7 +3986,7 @@
     "optionC": "三個 Agent 使用了不同廠商的語言模型,各平台的上下文(Context)格式互 不相容;",
     "optionD": "系統中部分 Agent 的上下文視窗(Context Window)較小,影響其回應完整 性,但不會影響各 Agent 之間的資訊同步機制",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -4000,7 +4000,7 @@
     "optionC": "工具執行器(Tool Executor);",
     "optionD": "API 閘道器(API Gateway)",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -4014,7 +4014,7 @@
     "optionC": "透過向量資料庫檢索菜單資訊並生成回應之檢索增強生成系統;",
     "optionD": "將自然語言轉換為語意結構表示之語意解析技術",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -4028,7 +4028,7 @@
     "optionC": "大量表格資料與半結構化報表;",
     "optionD": "大量程式碼與結構化標記語言文本",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -4042,7 +4042,7 @@
     "optionC": "對話流暢度與語言生成品質測試;",
     "optionD": "資料檢索準確率評估",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -4056,7 +4056,7 @@
     "optionC": "一種強化學習模型,用於圖形模式的辨識與預測;",
     "optionD": "一種將問題解決步驟表示為節點和連結的有向無環圖,使 AI 能夠逐步推理 解決問題的結構",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -4070,7 +4070,7 @@
     "optionC": "Solution Graph 主要由系統依既定流程與規則生成,LLM 不參與其結構建 構,僅提供輔助資訊;",
     "optionD": "LLM 主要負責人機對話與回應生成,並不參與任務規劃或 Solution Graph 的 建立",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "No Code / Low Code",
     "explanation": ""
   },
   {
@@ -4084,7 +4084,7 @@
     "optionC": "對抗性攻擊(Adversarial Attack);",
     "optionD": "提示詞注入(Prompt Injection)",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -4098,7 +4098,7 @@
     "optionC": "因 AI 導入成效具不確定性,應待產業案例成熟後再進行投資報酬評估;",
     "optionD": "不良品流出率由 3% 降至 0.4%,已足以代表投資具高報酬",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -4112,7 +4112,7 @@
     "optionC": "機密文件與一般文件採相同處理流程,以避免系統架構複雜化;",
     "optionD": "所有文件先壓縮後批次處理,以提升 AI 模型運算效率",
     "correctAnswer": "A",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -4126,7 +4126,7 @@
     "optionC": "攻擊者將惡意指令隱藏於外部內容,使模型在讀取資料時被間接操控;",
     "optionD": "系統遭受網路封包攔截導致模型輸出被竄改",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -4140,7 +4140,7 @@
     "optionC": "透過加入隨機雜訊保護統計結果中的個體隱私;",
     "optionD": "透過存取權限控管限制不同使用者的查詢範圍",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -4154,7 +4154,7 @@
     "optionC": "導入系統後因配送效率提升所帶來的燃油與車輛維運成本下降;",
     "optionD": "為模型訓練與優化所投入的 GPU 運算資源與相關基礎設施成本",
     "correctAnswer": "C",
-    "tags": "",
+    "tags": "鑑別式與生成式AI",
     "explanation": ""
   },
   {
@@ -4168,7 +4168,7 @@
     "optionC": "使用純生成 AI,不連接外部資料;",
     "optionD": "使用規則式專家系統",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   },
   {
@@ -4182,7 +4182,7 @@
     "optionC": "客戶行為隨市場變化改變,導致模型對敏感資訊的判斷能力下降;",
     "optionD": "系統在不同使用者之間短暫共享對話上下文,導致部分資訊被誤帶入其他對 話流程",
     "correctAnswer": "B",
-    "tags": "",
+    "tags": "資料處理與分析",
     "explanation": ""
   },
   {
@@ -4196,7 +4196,7 @@
     "optionC": "AI 系統儲存患者資料,若管理不當可能產生個資外洩風險;",
     "optionD": "AI 系統判斷過程不透明,發生錯誤時難以釐清相關責任歸屬",
     "correctAnswer": "D",
-    "tags": "",
+    "tags": "AI治理與法規",
     "explanation": ""
   }
 ]

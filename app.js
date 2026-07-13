@@ -55,6 +55,8 @@ const DOM = {
   selectMode: document.getElementById('select-mode'),
   selectPaper: document.getElementById('select-paper'),
   paperSelectGroup: document.getElementById('paper-select-group'),
+  selectTag: document.getElementById('select-tag'),
+  tagSelectGroup: document.getElementById('tag-select-group'),
   bentoGrid: document.getElementById('bento-grid'),
   
   statTotalAttempted: document.getElementById('stat-total-attempted'),
@@ -89,6 +91,7 @@ function setupEventListeners() {
   // 模式切換
   DOM.selectMode.addEventListener('change', handleModeChange);
   DOM.selectPaper.addEventListener('change', () => loadSelectedPaper());
+  DOM.selectTag.addEventListener('change', () => loadSelectedTag());
   
   // 上下題導航
   DOM.btnPrevQuestion.addEventListener('click', () => navigateQuestion(-1));
@@ -120,20 +123,16 @@ async function loadQuestionsData() {
     if (!response.ok) throw new Error('題庫載入失敗，請確認 questions.json 是否存在。');
     dbQuestions = await response.json();
     
-    // 動態分配考點 Tags
+    // 沿用 questions.json 內已完成的精確標籤
     dbQuestions.forEach(q => {
-      let matchedTag = "AI應用綜合考點";
-      for (const rule of TAG_RULES) {
-        if (rule.keywords.some(kw => q.questionText.includes(kw))) {
-          matchedTag = rule.tags;
-          break;
-        }
-      }
-      q.tags = matchedTag;
+      if (!q.tags) q.tags = "機器學習概念";
     });
     
     // 初始化歷屆考卷選單
     populatePaperDropdown();
+    
+    // 初始化專題分類選單
+    populateTagDropdown();
     
     // 預設加載第一張試卷
     handleModeChange();
@@ -174,6 +173,46 @@ function getSubjectName(subjCode) {
   return subjCode;
 }
 
+// 初始化專題分類選單
+function populateTagDropdown() {
+  DOM.selectTag.innerHTML = '';
+  
+  // 統計各 Tag 數量
+  const tagCounts = {};
+  dbQuestions.forEach(q => {
+    tagCounts[q.tags] = (tagCounts[q.tags] || 0) + 1;
+  });
+  
+  // 按照數量多到少排序
+  const sortedTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]);
+  
+  sortedTags.forEach(tag => {
+    const count = tagCounts[tag];
+    const option = document.createElement('option');
+    option.value = tag;
+    option.innerText = `${tag} (${count} 題)`;
+    DOM.selectTag.appendChild(option);
+  });
+}
+
+// C. 考點專題分類練習
+function loadSelectedTag() {
+  if (DOM.selectTag.options.length === 0) return;
+  const selectedTag = DOM.selectTag.value;
+  
+  currentQuestions = dbQuestions.filter(q => q.tags === selectedTag);
+  currentIndex = 0;
+  
+  const attempts = getSavedAttempts();
+  currentQuestions.forEach(q => {
+    if (attempts[q.questionId]) {
+      userAnswers[q.questionId] = attempts[q.questionId].selectedAnswer;
+    }
+  });
+  
+  updateQuizView();
+}
+
 // 5. 模式切換邏輯
 function handleModeChange() {
   examMode = DOM.selectMode.value;
@@ -186,12 +225,19 @@ function handleModeChange() {
   
   if (examMode === 'paper') {
     DOM.paperSelectGroup.style.display = 'block';
+    DOM.tagSelectGroup.style.display = 'none';
     loadSelectedPaper();
+  } else if (examMode === 'tags') {
+    DOM.paperSelectGroup.style.display = 'none';
+    DOM.tagSelectGroup.style.display = 'block';
+    loadSelectedTag();
   } else if (examMode === 'mock') {
     DOM.paperSelectGroup.style.display = 'none';
+    DOM.tagSelectGroup.style.display = 'none';
     startMockExam();
   } else if (examMode === 'errors') {
     DOM.paperSelectGroup.style.display = 'none';
+    DOM.tagSelectGroup.style.display = 'none';
     loadErrorBook();
   }
 }

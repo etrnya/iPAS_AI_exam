@@ -96,6 +96,7 @@
             <div class="select-wrapper">
               <select id="select-mode">
                 <option value="paper">歷屆試題練習</option>
+                <option value="tags">考點專題分類練習</option>
                 <option value="mock">50題模擬試驗 (計時)</option>
                 <option value="errors">個人錯題本重點溫習</option>
               </select>
@@ -106,6 +107,15 @@
             <label for="select-paper">選擇考古卷</label>
             <div class="select-wrapper">
               <select id="select-paper">
+                <!-- 動態加載 -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="tag-select-group" style="display: none;">
+            <label for="select-tag">選擇專題考點</label>
+            <div class="select-wrapper">
+              <select id="select-tag">
                 <!-- 動態加載 -->
               </select>
             </div>
