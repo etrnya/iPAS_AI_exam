@@ -92,3 +92,47 @@ gantt
 3. 在 `Build and deployment` 的 `Source` 選擇 `Deploy from a branch`。
 4. 選擇 `main` 分支與 `/` 根目錄，存檔。
 5. 稍等數分鐘即可透過 `https://<username>.github.io/<repo-name>/` 存取您的專案。
+
+---
+
+## 🔄 5. 新增考題自動化 Pipeline (未來更新題庫步驟)
+
+當未來經濟部發布了新的考古題（例如 115 年第三次、116 年第一次等），您只需透過以下 4 個步驟，即可自動將題目整理、分類、並上架至線上刷題網頁與雲端試算表：
+
+### 步驟一：準備 PDF 檔與命名
+將新下載的考古題 PDF 檔案放入專案根目錄的 `iPAS/` 資料夾下。
+> 💡 **命名建議**：如 `115年第二次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.pdf`。
+
+### 步驟二：執行 PDF 文字轉檔
+在虛擬環境啟用狀態下，執行以下腳本，將 `iPAS/` 底下的 PDF 自動提取為 `.md` 文字檔：
+```bash
+python scripts/extract_pdf_text.py
+```
+轉換後的文字檔將會生成於 `iPAS_md/` 資料夾。
+
+### 步驟三：執行結構化題目解析
+執行解析器腳本，將轉好的文字題目結構化（自動切分題幹、選項 A/B/C/D、正確答案），並追加寫入 `questions.json`：
+```bash
+python scripts/parse_questions.py
+```
+> 💡 *本解析器會自動處理常見的全半形字元轉換（如全形 `Ｃ 4.` 修正），保證資料正確性。*
+
+### 步驟四：執行考點自動分類打標籤
+執行以下腳本，它會根據題目的關鍵字（如 `One-hot`、`基本法`、`RAG`），自動為新題目分類並打上 5 大考點標籤，用以支持網頁上的「考點專題分類練習」：
+```bash
+python scripts/auto_tag_questions.py
+```
+
+### 步驟五：一鍵同步至 Google Sheets 與 GitHub Pages
+1.  **同步試算表**：確保本機的 `config.json` 內有設定好您的 GAS Web App URL，然後執行：
+    ```bash
+    python scripts/upload_to_gas.py
+    ```
+    這會把最新的題目數據一鍵上傳覆蓋至您的雲端 `questionPool` 工作表。
+2.  **上傳 GitHub**：
+    ```bash
+    git add .
+    git commit -m "feat: 新增 OOO 年第 O 次考古題題庫與考點自動分類"
+    git push
+    ```
+    上傳後，GitHub Pages 的刷題網頁將在 1 分鐘內完成熱更新，即可在線上做最新的題目！
