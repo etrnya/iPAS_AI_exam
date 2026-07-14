@@ -847,7 +847,15 @@ async function triggerAiExplanation() {
       
       const resData = await response.json();
       if (!resData.success) throw new Error(resData.error || '本地代理執行失敗');
-      explanationHtml = resData.data.explanation;
+      
+      // 容錯機制：如果 data 是字串，或者沒有 explanation 屬性
+      if (resData.data && typeof resData.data === 'object' && resData.data.explanation) {
+        explanationHtml = resData.data.explanation;
+      } else if (resData.data && typeof resData.data === 'string') {
+        explanationHtml = resData.data;
+      } else {
+        explanationHtml = resData.data ? JSON.stringify(resData.data) : JSON.stringify(resData);
+      }
     } else {
       // 使用瀏覽器端直接連線 Gemini API 處理
       const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
