@@ -38,6 +38,7 @@ const DOM = {
   inputGeminiKey: document.getElementById('input-gemini-key'),
   inputGasUrl: document.getElementById('input-gas-url'),
   inputExamDate: document.getElementById('input-exam-date'),
+  btnTestGemini: document.getElementById('btn-test-gemini'),
   
   subjectTag: document.getElementById('subject-tag'),
   quizTimer: document.getElementById('quiz-timer'),
@@ -94,6 +95,7 @@ function setupEventListeners() {
   DOM.btnSettingsModal.addEventListener('click', () => DOM.settingsModal.classList.add('active'));
   DOM.btnCloseSettings.addEventListener('click', () => DOM.settingsModal.classList.remove('active'));
   DOM.btnSaveSettings.addEventListener('click', saveSettings);
+  DOM.btnTestGemini.addEventListener('click', testGeminiKey);
   
   // 等級與模式切換
   DOM.selectLevel.addEventListener('change', handleLevelChange);
@@ -125,6 +127,60 @@ function saveSettings() {
   alert('設定已儲存！');
   DOM.settingsModal.classList.remove('active');
   updateExamCountdown();
+}
+
+// 測試 Gemini API 金鑰可用性
+async function testGeminiKey() {
+  const apiKey = DOM.inputGeminiKey.value.trim();
+  const resultEl = document.getElementById('gemini-test-result');
+  if (!apiKey) {
+    resultEl.style.display = 'block';
+    resultEl.style.color = 'var(--color-incorrect)';
+    resultEl.innerText = '❌ 請先輸入 Gemini API Key！';
+    return;
+  }
+  
+  DOM.btnTestGemini.innerText = '測試中...';
+  DOM.btnTestGemini.disabled = true;
+  resultEl.style.display = 'block';
+  resultEl.style.color = 'var(--text-secondary)';
+  resultEl.innerText = '正在發送測試請求...';
+  
+  try {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              { text: 'Hello' }
+            ]
+          }
+        ],
+        generationConfig: {
+          maxOutputTokens: 5
+        }
+      })
+    });
+    
+    if (!response.ok) {
+      const errData = await response.json();
+      throw new Error(errData.error?.message || 'API 請求失敗');
+    }
+    
+    resultEl.style.color = 'var(--color-correct)';
+    resultEl.innerText = '✅ 金鑰有效且可正常連線！';
+  } catch (error) {
+    console.error(error);
+    resultEl.style.color = 'var(--color-incorrect)';
+    resultEl.innerText = `❌ 測試失敗：${error.message}`;
+  } finally {
+    DOM.btnTestGemini.innerText = '測試金鑰';
+    DOM.btnTestGemini.disabled = false;
+  }
 }
 
 // 更新首頁考試日期倒數
