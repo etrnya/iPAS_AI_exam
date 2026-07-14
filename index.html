@@ -14,7 +14,7 @@
     <header class="glass-panel">
       <div class="logo-section">
         <h1><span>🧠</span> iPAS AI 應用規劃師衝刺平台</h1>
-        <p>倒數衝刺：2026 年 11 月 07 日 考試正式起跑</p>
+        <p id="countdown-text">倒數衝刺：--</p>
       </div>
       <div class="header-controls">
         <a href="study_guide.html" class="btn" title="查看初階考試核心重點教學指南">
@@ -195,6 +195,13 @@
         <input type="text" id="input-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
         <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">
           填入部署好的 GAS 網址。答題紀錄與錯題將自動與此 Sheets 同步備份。
+        </p>
+      </div>
+      <div class="form-group">
+        <label for="input-exam-date">考試日期</label>
+        <input type="date" id="input-exam-date">
+        <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">
+          設定您的考試日期，系統將在首頁頂端顯示倒數天數。
         </p>
       </div>
       <div class="modal-footer">

@@ -17,6 +17,7 @@ const STORAGE_KEY_ATTEMPTS = 'ipas_attempts';
 const STORAGE_KEY_ERRORS = 'ipas_error_book';
 const STORAGE_KEY_GEMINI_KEY = 'gemini_api_key';
 const STORAGE_KEY_GAS_URL = 'gas_url';
+const STORAGE_KEY_EXAM_DATE = 'exam_date';
 
 // 考點關鍵字對照，用於動態生成標籤
 const TAG_RULES = [
@@ -36,6 +37,7 @@ const DOM = {
   settingsModal: document.getElementById('settings-modal'),
   inputGeminiKey: document.getElementById('input-gemini-key'),
   inputGasUrl: document.getElementById('input-gas-url'),
+  inputExamDate: document.getElementById('input-exam-date'),
   
   subjectTag: document.getElementById('subject-tag'),
   quizTimer: document.getElementById('quiz-timer'),
@@ -79,8 +81,11 @@ window.addEventListener('DOMContentLoaded', async () => {
 function loadSettings() {
   const apiKey = localStorage.getItem(STORAGE_KEY_GEMINI_KEY) || '';
   const gasUrl = localStorage.getItem(STORAGE_KEY_GAS_URL) || '';
+  const examDate = localStorage.getItem(STORAGE_KEY_EXAM_DATE) || '2026-11-07';
   DOM.inputGeminiKey.value = apiKey;
   DOM.inputGasUrl.value = gasUrl;
+  DOM.inputExamDate.value = examDate;
+  updateExamCountdown();
 }
 
 // 事件監聽綁定
@@ -111,12 +116,43 @@ function setupEventListeners() {
 function saveSettings() {
   const apiKey = DOM.inputGeminiKey.value.trim();
   const gasUrl = DOM.inputGasUrl.value.trim();
+  const examDate = DOM.inputExamDate.value;
   
   localStorage.setItem(STORAGE_KEY_GEMINI_KEY, apiKey);
   localStorage.setItem(STORAGE_KEY_GAS_URL, gasUrl);
+  localStorage.setItem(STORAGE_KEY_EXAM_DATE, examDate);
   
   alert('設定已儲存！');
   DOM.settingsModal.classList.remove('active');
+  updateExamCountdown();
+}
+
+// 更新首頁考試日期倒數
+function updateExamCountdown() {
+  const examDateStr = localStorage.getItem(STORAGE_KEY_EXAM_DATE) || '2026-11-07';
+  const countdownTextEl = document.getElementById('countdown-text');
+  if (!countdownTextEl) return;
+  
+  const examDate = new Date(examDateStr + 'T00:00:00');
+  const today = new Date();
+  
+  // 重設為午夜以精確計算天數差
+  const d1 = new Date(examDate.getFullYear(), examDate.getMonth(), examDate.getDate());
+  const d2 = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  
+  const diffTime = d1 - d2;
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  
+  const parts = examDateStr.split('-');
+  const displayDate = parts.length === 3 ? `${parts[0]} 年 ${parseInt(parts[1])} 月 ${parseInt(parts[2])} 日` : examDateStr;
+  
+  if (diffDays > 0) {
+    countdownTextEl.innerHTML = `倒數衝刺：距離 <strong>${displayDate}</strong> 考試還有 <strong style="color: var(--secondary); text-shadow: 0 0 8px var(--secondary-glow); font-size: 16px;">${diffDays}</strong> 天`;
+  } else if (diffDays === 0) {
+    countdownTextEl.innerHTML = `🎉 <strong>今日即是考試日 (${displayDate})！祝您金榜題名！</strong>`;
+  } else {
+    countdownTextEl.innerHTML = `🎉 <strong>${displayDate} 考試已順利完成！</strong>`;
+  }
 }
 
 // 等級切換處理
