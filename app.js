@@ -41,6 +41,9 @@ const DOM = {
   inputExamDate: document.getElementById('input-exam-date'),
   btnTestGemini: document.getElementById('btn-test-gemini'),
   inputLocalProxy: document.getElementById('input-local-proxy'),
+  btnExportData: document.getElementById('btn-export-data'),
+  btnImportData: document.getElementById('btn-import-data'),
+  inputImportFile: document.getElementById('input-import-file'),
   
   subjectTag: document.getElementById('subject-tag'),
   quizTimer: document.getElementById('quiz-timer'),
@@ -100,6 +103,9 @@ function setupEventListeners() {
   DOM.btnCloseSettings.addEventListener('click', () => DOM.settingsModal.classList.remove('active'));
   DOM.btnSaveSettings.addEventListener('click', saveSettings);
   DOM.btnTestGemini.addEventListener('click', testGeminiKey);
+  DOM.btnExportData.addEventListener('click', exportData);
+  DOM.btnImportData.addEventListener('click', () => DOM.inputImportFile.click());
+  DOM.inputImportFile.addEventListener('change', importData);
   
   // 等級與模式切換
   DOM.selectLevel.addEventListener('change', handleLevelChange);
@@ -187,6 +193,66 @@ async function testGeminiKey() {
     DOM.btnTestGemini.innerText = '測試金鑰';
     DOM.btnTestGemini.disabled = false;
   }
+}
+
+// 匯出答題紀錄與 AI 詳解為 JSON 備份檔
+function exportData() {
+  const attempts = localStorage.getItem(STORAGE_KEY_ATTEMPTS) || '{}';
+  const errors = localStorage.getItem(STORAGE_KEY_ERRORS) || '[]';
+  const examDate = localStorage.getItem(STORAGE_KEY_EXAM_DATE) || '2026-11-07';
+  
+  const backup = {
+    attempts: JSON.parse(attempts),
+    errors: JSON.parse(errors),
+    examDate: examDate,
+    exportTime: new Date().toISOString(),
+    version: '1.0.0'
+  };
+  
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backup, null, 2));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute("href", dataStr);
+  downloadAnchor.setAttribute("download", `ipas_ai_exam_backup_${new Date().toISOString().slice(0,10)}.json`);
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
+// 匯入備份的 JSON 檔案並合併至 LocalStorage
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(event) {
+    try {
+      const backup = JSON.parse(event.target.result);
+      if (!backup.attempts || !backup.errors) {
+        throw new Error('無效的備份格式：缺少 attempts 或 errors 屬性。');
+      }
+      
+      // 合併答題記錄
+      const currentAttempts = JSON.parse(localStorage.getItem(STORAGE_KEY_ATTEMPTS)) || {};
+      const newAttempts = Object.assign({}, currentAttempts, backup.attempts);
+      localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(newAttempts));
+      
+      // 合併錯題本
+      const currentErrors = JSON.parse(localStorage.getItem(STORAGE_KEY_ERRORS)) || [];
+      const newErrors = Array.from(new Set([...currentErrors, ...backup.errors]));
+      localStorage.setItem(STORAGE_KEY_ERRORS, JSON.stringify(newErrors));
+      
+      if (backup.examDate) {
+        localStorage.setItem(STORAGE_KEY_EXAM_DATE, backup.examDate);
+        DOM.inputExamDate.value = backup.examDate;
+      }
+      
+      alert('🎉 備份資料匯入並合併成功！正在重新載入畫面...');
+      window.location.reload();
+    } catch (err) {
+      alert(`❌ 匯入失敗：${err.message}`);
+    }
+  };
+  reader.readAsText(file);
 }
 
 // 更新首頁考試日期倒數
