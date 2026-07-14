@@ -197,6 +197,14 @@
       </div>
 
       <div class="form-group">
+        <label for="input-local-proxy">本地 AI 代理服務 URL (可選)</label>
+        <input type="text" id="input-local-proxy" placeholder="http://localhost:3000/dispatch">
+        <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">
+          若您有在本地運行 model-hub-agent，可填入此 URL。系統將自動使用本地 GCP Service Account 解題，避開金鑰限制與額度問題。
+        </p>
+      </div>
+
+      <div class="form-group">
         <label for="input-gas-url">Google Sheets GAS Web App URL</label>
         <input type="text" id="input-gas-url" placeholder="https://script.google.com/macros/s/.../exec">
         <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">

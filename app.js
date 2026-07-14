@@ -18,6 +18,7 @@ const STORAGE_KEY_ERRORS = 'ipas_error_book';
 const STORAGE_KEY_GEMINI_KEY = 'gemini_api_key';
 const STORAGE_KEY_GAS_URL = 'gas_url';
 const STORAGE_KEY_EXAM_DATE = 'exam_date';
+const STORAGE_KEY_LOCAL_PROXY = 'local_proxy_url';
 
 // 考點關鍵字對照，用於動態生成標籤
 const TAG_RULES = [
@@ -39,6 +40,7 @@ const DOM = {
   inputGasUrl: document.getElementById('input-gas-url'),
   inputExamDate: document.getElementById('input-exam-date'),
   btnTestGemini: document.getElementById('btn-test-gemini'),
+  inputLocalProxy: document.getElementById('input-local-proxy'),
   
   subjectTag: document.getElementById('subject-tag'),
   quizTimer: document.getElementById('quiz-timer'),
@@ -83,9 +85,11 @@ function loadSettings() {
   const apiKey = localStorage.getItem(STORAGE_KEY_GEMINI_KEY) || '';
   const gasUrl = localStorage.getItem(STORAGE_KEY_GAS_URL) || '';
   const examDate = localStorage.getItem(STORAGE_KEY_EXAM_DATE) || '2026-11-07';
+  const localProxy = localStorage.getItem(STORAGE_KEY_LOCAL_PROXY) || '';
   DOM.inputGeminiKey.value = apiKey;
   DOM.inputGasUrl.value = gasUrl;
   DOM.inputExamDate.value = examDate;
+  DOM.inputLocalProxy.value = localProxy;
   updateExamCountdown();
 }
 
@@ -119,10 +123,12 @@ function saveSettings() {
   const apiKey = DOM.inputGeminiKey.value.trim();
   const gasUrl = DOM.inputGasUrl.value.trim();
   const examDate = DOM.inputExamDate.value;
+  const localProxy = DOM.inputLocalProxy.value.trim();
   
   localStorage.setItem(STORAGE_KEY_GEMINI_KEY, apiKey);
   localStorage.setItem(STORAGE_KEY_GAS_URL, gasUrl);
   localStorage.setItem(STORAGE_KEY_EXAM_DATE, examDate);
+  localStorage.setItem(STORAGE_KEY_LOCAL_PROXY, localProxy);
   
   alert('設定已儲存！');
   DOM.settingsModal.classList.remove('active');
@@ -769,8 +775,9 @@ function updateStatsAndHeatmap() {
 // 11. AI 詳解助手 (Gemini API 串接)
 async function triggerAiExplanation() {
   const apiKey = localStorage.getItem(STORAGE_KEY_GEMINI_KEY);
-  if (!apiKey) {
-    alert('請先點選右上角 [⚙️ 設定] 配置您的 Gemini API Key！');
+  const localProxyUrl = localStorage.getItem(STORAGE_KEY_LOCAL_PROXY);
+  if (!apiKey && !localProxyUrl) {
+    alert('請先點選右上角 [⚙️ 設定] 配置您的 Gemini API Key 或本地 AI 代理服務 URL！');
     DOM.settingsModal.classList.add('active');
     return;
   }
@@ -778,11 +785,11 @@ async function triggerAiExplanation() {
   if (currentQuestions.length === 0) return;
   const q = currentQuestions[currentIndex];
   
-  DOM.explanationText.innerText = '正在呼叫 Gemini API 進行深度解析，請稍候...';
+  DOM.explanationText.innerText = '正在呼叫 AI 進行深度解析，請稍候...';
   DOM.explanationContainer.classList.add('active');
   
   // 建構 Prompt
-  const promptText = `你是一位專業的 iPAS AI應用規劃師能力鑑定（初階）導師。
+  const promptText = `你是一位專業的 iPAS AI應用規劃師能力鑑定導師。
 本解題助手受開源專案「李宏毅.skill (https://github.com/voidful/hung-yi-lee-skill)」啟發，旨在運用李宏毅老師的機器學習與生成式 AI 教學思維進行深入淺出的解析。
 
 請詳細解析以下這道選擇題，並引導學生理解：
@@ -811,32 +818,65 @@ async function triggerAiExplanation() {
 請使用繁體中文回答，排版清晰美觀，使用 HTML 標籤（如 <strong>, <p>, <ul>, <li>, <br> 等）進行格式化，以便在網頁上完美呈現，但「不要」包覆 Markdown 的 \`\`\`html 標籤。`;
 
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              { text: promptText }
-            ]
+    let explanationHtml = '';
+    
+    if (localProxyUrl) {
+      // 使用本地 model-hub-agent (Agent OS) 處理
+      const response = await fetch(localProxyUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          objective: promptText,
+          tier: 'high',
+          schema: {
+            type: "object",
+            properties: {
+              explanation: { type: "string" }
+            },
+            required: ["explanation"]
           }
-        ],
-        generationConfig: {
-          temperature: 0.2
-        }
-      })
-    });
-    
-    if (!response.ok) {
-      const errData = await response.json();
-      throw new Error(errData.error?.message || 'API 請求失敗');
+        })
+      });
+      
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.error || '本地代理伺服器連線失敗');
+      }
+      
+      const resData = await response.json();
+      if (!resData.success) throw new Error(resData.error || '本地代理執行失敗');
+      explanationHtml = resData.data.explanation;
+    } else {
+      // 使用瀏覽器端直接連線 Gemini API 處理
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                { text: promptText }
+              ]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.2
+          }
+        })
+      });
+      
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.error?.message || 'API 請求失敗');
+      }
+      
+      const resData = await response.json();
+      explanationHtml = resData.candidates[0].content.parts[0].text;
     }
-    
-    const resData = await response.json();
-    let explanationHtml = resData.candidates[0].content.parts[0].text;
     
     // 清除潛在的 markdown html 包裝
     explanationHtml = explanationHtml.replace(/```html/g, '').replace(/```/g, '').trim();
