@@ -830,6 +830,8 @@ async function triggerAiExplanation() {
         body: JSON.stringify({
           objective: promptText,
           tier: 'high',
+          code_context: 'skipped', // 跳過本地 CodeGraph 掃描以節省時間
+          tags: ['realtime'],       // 標記為即時任務以加速執行
           schema: {
             type: "object",
             properties: {
