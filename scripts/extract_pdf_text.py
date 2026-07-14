@@ -53,6 +53,7 @@ def extract_with_pdfplumber(pdf_path, output_md_path, max_pages=None):
     print(f"成功轉換至: {output_md_path}")
 
 if __name__ == "__main__":
+    import re
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     pdf_dir = os.path.join(base_dir, "iPAS")
     md_dir = os.path.join(base_dir, "iPAS_md")
@@ -61,7 +62,7 @@ if __name__ == "__main__":
         print(f"錯誤: 找不到 PDF 目錄 {pdf_dir}")
         sys.exit(1)
         
-    # 定義要轉換的特定教材與法規檔案
+    # 1. 處理特定教材檔案 (轉完整 md)
     target_files = [
         "《人工智慧基本法》.pdf",
         "【產業AI通識課程-製造業】AI公版教材.pdf",
@@ -69,31 +70,47 @@ if __name__ == "__main__":
         "行政院及所屬機關(構)使用生成式AI參考指引總說明及規定(PDF).pdf"
     ]
     
-    # 定義要提取目錄大綱的學習指引檔案
-    guide_files = [
-        "AI應用規劃師(初級)-學習指引-科目1_人工智慧基礎概論1141203_20251222172144.pdf",
-        "AI應用規劃師(初級)-學習指引-科目2_生成式AI應用與規劃114123_20251222172159.pdf"
-    ]
-    
-    # 1. 處理特定教材檔案 (轉完整 md)
     for filename in target_files:
         pdf_path = os.path.join(pdf_dir, filename)
         if os.path.exists(pdf_path):
             md_filename = filename.replace(".pdf", ".md")
             md_path = os.path.join(md_dir, md_filename)
+            if os.path.exists(md_path):
+                print(f"檔案已存在，跳過教材: {md_filename}")
+                continue
             extract_pdf_to_md(pdf_path, md_path)
         else:
             print(f"警告: 找不到檔案 {pdf_path}")
             
-    # 2. 處理學習指引檔案 (限制只取前 15 頁大綱)
+    # 2. 自動掃描處理學習指引檔案 (限制只取前 15 頁大綱，初級與中級均支援)
+    guide_files = [
+        f for f in os.listdir(pdf_dir)
+        if f.endswith(".pdf") and "學習指引" in f and "勘誤" not in f
+    ]
+    print(f"\n掃描到 {len(guide_files)} 個學習指引檔案：")
     for filename in guide_files:
         pdf_path = os.path.join(pdf_dir, filename)
-        if os.path.exists(pdf_path):
-            # 檔案名稱中包含大綱標示，以免覆蓋未來可能需要完整轉換的檔案
-            md_filename = filename.replace(".pdf", "_outline.md")
-            md_path = os.path.join(md_dir, md_filename)
-            extract_pdf_to_md(pdf_path, md_path, max_pages=15)
-        else:
-            print(f"警告: 找不到檔案 {pdf_path}")
+        md_filename = filename.replace(".pdf", "_outline.md")
+        md_path = os.path.join(md_dir, md_filename)
+        if os.path.exists(md_path):
+            print(f"檔案已存在，跳過指引: {md_filename}")
+            continue
+        extract_pdf_to_md(pdf_path, md_path, max_pages=15)
             
-    print("轉換任務執行完畢！")
+    # 3. 自動掃描處理所有考古題試卷 (初級與中級)
+    exam_files = [
+        f for f in os.listdir(pdf_dir)
+        if f.endswith(".pdf") and re.match(r"^\d+", f) and "級" in f and "科" in f and not any(k in f for k in ["簡章", "學習指引", "勘誤"])
+    ]
+    print(f"\n掃描到 {len(exam_files)} 個考古題檔案：")
+    for filename in exam_files:
+        pdf_path = os.path.join(pdf_dir, filename)
+        md_filename = filename.replace(".pdf", ".md")
+        md_path = os.path.join(md_dir, md_filename)
+        if os.path.exists(md_path):
+            print(f"檔案已存在，跳過試卷: {md_filename}")
+            continue
+        extract_pdf_to_md(pdf_path, md_path)
+            
+    print("\n所有轉換任務執行完畢！")
+

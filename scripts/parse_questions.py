@@ -111,9 +111,20 @@ def parse_md_to_questions(md_path, subject, source):
         
         # 建立唯一ID
         # 格式: IPAS_AI_[初級/中級縮寫]_[來源縮寫]_[科目縮寫]_[題號]
-        subj_code = "FUND" if "基礎概論" in subject else "GENAI"
+        is_inter = "中級" in os.path.basename(md_path)
+        level_code = "INTER" if is_inter else "PRIME"
+        
+        subj_code_map = {
+            "Subject_AI_Fundamentals": "FUND",
+            "Subject_Generative_AI": "GENAI",
+            "Subject_AI_Tech_App": "AITECH",
+            "Subject_BigData_Analysis": "BIGDATA",
+            "Subject_MachineLearning_App": "MLAPP"
+        }
+        subj_code = subj_code_map.get(subject, "UNK")
+        
         source_code = source.replace("年", "_").replace("第", "").replace("次", "").replace("梯", "").replace("級", "").replace("初", "").replace(" ", "")
-        q_id = f"IPAS_AI_PRIME_{source_code}_{subj_code}_{q_no:02d}"
+        q_id = f"IPAS_AI_{level_code}_{source_code}_{subj_code}_{q_no:02d}"
         
         questions.append({
             "questionId": q_id,
@@ -143,24 +154,54 @@ if __name__ == "__main__":
         print(f"錯誤: 找不到 Markdown 目錄 {md_dir}")
         sys.exit(1)
         
-    md_files = [f for f in os.listdir(md_dir) if f.endswith(".md")]
+    md_files = [
+        f for f in os.listdir(md_dir)
+        if f.endswith(".md") and re.match(r"^\d+", f) and "級" in f and "科" in f
+    ]
     
     for md_file in md_files:
         # 解析來源與科目名稱
         # 例如: 115年第二次初級AI應用規劃師_第一科_人工智慧基礎概論_公告試題_20260604212644.md
-        # 或是: 114年第四梯次初級AI應用規劃師第一科人工智慧基礎概論(當次試題公告114_20251226000442.md
         
         # 擷取來源
         source_match = re.match(r"^(\d+年(?:第[^_()]+梯次|第[^_()]+次))", md_file)
         source = source_match.group(1) if source_match else "未知來源"
         
+        is_inter = "中級" in md_file
+        
         # 擷取科目
-        if "第一科" in md_file or "人工智慧基礎概論" in md_file:
+        if "人工智慧技術應用與規劃" in md_file:
+            subject = "Subject_AI_Tech_App"
+            subj_name = "人工智慧技術應用與規劃"
+        elif "大數據處理分析與應用" in md_file:
+            subject = "Subject_BigData_Analysis"
+            subj_name = "大數據處理分析與應用"
+        elif "機器學習技術與應用" in md_file:
+            subject = "Subject_MachineLearning_App"
+            subj_name = "機器學習技術與應用"
+        elif "人工智慧基礎概論" in md_file:
             subject = "Subject_AI_Fundamentals"
             subj_name = "人工智慧基礎概論"
-        elif "第二科" in md_file or "生成式AI應用與規劃" in md_file:
+        elif "生成式AI應用與規劃" in md_file:
             subject = "Subject_Generative_AI"
             subj_name = "生成式AI應用與規劃"
+        elif "第一科" in md_file:
+            if is_inter:
+                subject = "Subject_AI_Tech_App"
+                subj_name = "人工智慧技術應用與規劃"
+            else:
+                subject = "Subject_AI_Fundamentals"
+                subj_name = "人工智慧基礎概論"
+        elif "第二科" in md_file:
+            if is_inter:
+                subject = "Subject_BigData_Analysis"
+                subj_name = "大數據處理分析與應用"
+            else:
+                subject = "Subject_Generative_AI"
+                subj_name = "生成式AI應用與規劃"
+        elif "第三科" in md_file:
+            subject = "Subject_MachineLearning_App"
+            subj_name = "機器學習技術與應用"
         else:
             subject = "Unknown"
             subj_name = "未知科目"

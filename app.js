@@ -3,7 +3,8 @@
  */
 
 // 1. 全域變數與狀態管理
-let dbQuestions = [];        // 原始題庫 300 題
+let dbQuestions = [];        // 原始題庫 600 題
+let filteredQuestions = [];  // 當前選定等級的題庫 (300 題)
 let currentQuestions = [];   // 當前作答題目 (篩選後)
 let currentIndex = 0;        // 當前題目 index
 let userAnswers = {};        // 當前練習/考卷的作答結果 { questionId: selectedOption }
@@ -52,6 +53,7 @@ const DOM = {
   explanationText: document.getElementById('explanation-text'),
   btnCloseExplanation: document.getElementById('btn-close-explanation'),
   
+  selectLevel: document.getElementById('select-level'),
   selectMode: document.getElementById('select-mode'),
   selectPaper: document.getElementById('select-paper'),
   paperSelectGroup: document.getElementById('paper-select-group'),
@@ -88,7 +90,8 @@ function setupEventListeners() {
   DOM.btnCloseSettings.addEventListener('click', () => DOM.settingsModal.classList.remove('active'));
   DOM.btnSaveSettings.addEventListener('click', saveSettings);
   
-  // 模式切換
+  // 等級與模式切換
+  DOM.selectLevel.addEventListener('change', handleLevelChange);
   DOM.selectMode.addEventListener('change', handleModeChange);
   DOM.selectPaper.addEventListener('change', () => loadSelectedPaper());
   DOM.selectTag.addEventListener('change', () => loadSelectedTag());
@@ -116,6 +119,26 @@ function saveSettings() {
   DOM.settingsModal.classList.remove('active');
 }
 
+// 等級切換處理
+function handleLevelChange() {
+  filterQuestionsByLevel();
+  populatePaperDropdown();
+  populateTagDropdown();
+  handleModeChange();
+}
+
+// 依據鑑定等級過濾題庫
+function filterQuestionsByLevel() {
+  const level = DOM.selectLevel.value;
+  if (level === 'prime') {
+    filteredQuestions = dbQuestions.filter(q => q.questionId.includes('PRIME'));
+  } else if (level === 'inter') {
+    filteredQuestions = dbQuestions.filter(q => q.questionId.includes('INTER'));
+  } else {
+    filteredQuestions = dbQuestions;
+  }
+}
+
 // 4. 題庫資料加載與標籤生成
 async function loadQuestionsData() {
   try {
@@ -127,6 +150,9 @@ async function loadQuestionsData() {
     dbQuestions.forEach(q => {
       if (!q.tags) q.tags = "機器學習概念";
     });
+    
+    // 根據等級進行首次過濾
+    filterQuestionsByLevel();
     
     // 初始化歷屆考卷選單
     populatePaperDropdown();
@@ -149,7 +175,7 @@ function populatePaperDropdown() {
   
   // 取得所有不重複的 來源 + 科目
   const papers = {};
-  dbQuestions.forEach(q => {
+  filteredQuestions.forEach(q => {
     const key = `${q.source} - ${getSubjectName(q.subject)}`;
     if (!papers[key]) {
       papers[key] = { source: q.source, subject: q.subject };
@@ -179,7 +205,7 @@ function populateTagDropdown() {
   
   // 統計各 Tag 數量
   const tagCounts = {};
-  dbQuestions.forEach(q => {
+  filteredQuestions.forEach(q => {
     tagCounts[q.tags] = (tagCounts[q.tags] || 0) + 1;
   });
   
@@ -200,7 +226,7 @@ function loadSelectedTag() {
   if (DOM.selectTag.options.length === 0) return;
   const selectedTag = DOM.selectTag.value;
   
-  currentQuestions = dbQuestions.filter(q => q.tags === selectedTag);
+  currentQuestions = filteredQuestions.filter(q => q.tags === selectedTag);
   currentIndex = 0;
   
   const attempts = getSavedAttempts();
@@ -247,7 +273,7 @@ function loadSelectedPaper() {
   if (DOM.selectPaper.options.length === 0) return;
   const paperInfo = JSON.parse(DOM.selectPaper.value);
   
-  currentQuestions = dbQuestions.filter(q => q.source === paperInfo.source && q.subject === paperInfo.subject);
+  currentQuestions = filteredQuestions.filter(q => q.source === paperInfo.source && q.subject === paperInfo.subject);
   currentIndex = 0;
   
   // 載入使用者已有的歷史作答答案 (如果有)
@@ -264,7 +290,7 @@ function loadSelectedPaper() {
 // B. 50 題計時模擬考
 function startMockExam() {
   // 自動判斷目前載入的題庫包含哪些科目
-  const subjectsInDb = [...new Set(dbQuestions.map(q => q.subject))];
+  const subjectsInDb = [...new Set(filteredQuestions.map(q => q.subject))];
   
   // 篩選初級與中級科目
   const interSubjs = ['Subject_AI_Tech_App', 'Subject_BigData_Analysis', 'Subject_MachineLearning_App'];
@@ -272,9 +298,9 @@ function startMockExam() {
   
   if (hasInter) {
     // 中級模擬考：科目一抽17題，科目二抽17題，科目三抽16題
-    const sub1 = dbQuestions.filter(q => q.subject === 'Subject_AI_Tech_App');
-    const sub2 = dbQuestions.filter(q => q.subject === 'Subject_BigData_Analysis');
-    const sub3 = dbQuestions.filter(q => q.subject === 'Subject_MachineLearning_App');
+    const sub1 = filteredQuestions.filter(q => q.subject === 'Subject_AI_Tech_App');
+    const sub2 = filteredQuestions.filter(q => q.subject === 'Subject_BigData_Analysis');
+    const sub3 = filteredQuestions.filter(q => q.subject === 'Subject_MachineLearning_App');
     
     if (sub1.length < 17 || sub2.length < 17 || sub3.length < 16) {
       alert('中級題庫數量不足以生成模擬考卷！');
@@ -287,8 +313,8 @@ function startMockExam() {
     currentQuestions = [...s1, ...s2, ...s3].sort(() => 0.5 - Math.random());
   } else {
     // 初級模擬考：各抽 25 題
-    const sub1 = dbQuestions.filter(q => q.subject === 'Subject_AI_Fundamentals');
-    const sub2 = dbQuestions.filter(q => q.subject === 'Subject_Generative_AI');
+    const sub1 = filteredQuestions.filter(q => q.subject === 'Subject_AI_Fundamentals');
+    const sub2 = filteredQuestions.filter(q => q.subject === 'Subject_Generative_AI');
     
     if (sub1.length < 25 || sub2.length < 25) {
       alert('初級題庫數量不足以生成模擬考卷！');
@@ -328,7 +354,7 @@ function startMockExam() {
 // C. 個人錯題本
 function loadErrorBook() {
   const errorIds = getSavedErrors();
-  currentQuestions = dbQuestions.filter(q => errorIds.includes(q.questionId));
+  currentQuestions = filteredQuestions.filter(q => errorIds.includes(q.questionId));
   currentIndex = 0;
   
   if (currentQuestions.length === 0) {
@@ -589,12 +615,20 @@ function updateStatsAndHeatmap() {
   const errors = getSavedErrors();
   
   // A. 學習指標計算
-  const totalQuestions = dbQuestions.length;
-  const attemptedIds = Object.keys(attempts);
+  const totalQuestions = filteredQuestions.length;
+  // 過濾出屬於當前等級的已作答記錄
+  const attemptedIds = Object.keys(attempts).filter(qId => 
+    filteredQuestions.some(q => q.questionId === qId)
+  );
   const attemptedCount = attemptedIds.length;
   
   DOM.statTotalAttempted.innerText = `${attemptedCount} / ${totalQuestions}`;
-  DOM.statErrorCount.innerText = `${errors.length} 題`;
+  
+  // 過濾出當前等級的錯題本數量
+  const currentErrors = errors.filter(qId => 
+    filteredQuestions.some(q => q.questionId === qId)
+  );
+  DOM.statErrorCount.innerText = `${currentErrors.length} 題`;
   
   // 計算正確率
   let correctCount = 0;
@@ -612,10 +646,10 @@ function updateStatsAndHeatmap() {
   // B. 錯題考點熱度圖生成
   DOM.tagHeatmapCloud.innerHTML = '';
   
-  // 統計所有錯題的 Tag 頻率
+  // 統計當前等級所有錯題的 Tag 頻率
   const tagCounts = {};
-  errors.forEach(qId => {
-    const q = dbQuestions.find(item => item.questionId === qId);
+  currentErrors.forEach(qId => {
+    const q = filteredQuestions.find(item => item.questionId === qId);
     if (q && q.tags) {
       tagCounts[q.tags] = (tagCounts[q.tags] || 0) + 1;
     }
@@ -635,7 +669,7 @@ function updateStatsAndHeatmap() {
     DOM.tagHeatmapCloud.appendChild(span);
   });
   
-  if (errors.length === 0) {
+  if (currentErrors.length === 0) {
     DOM.tagHeatmapCloud.innerHTML = '<span style="font-size:12px; color:var(--text-secondary);">暫無錯題，無考點熱度數據。</span>';
   }
 }
