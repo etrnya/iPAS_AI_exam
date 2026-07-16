@@ -306,7 +306,7 @@ function filterQuestionsByLevel() {
 // 4. 題庫資料加載與標籤生成
 async function loadQuestionsData() {
   try {
-    const response = await fetch('questions.json');
+    const response = await fetch('questions.json?v=' + Date.now());
     if (!response.ok) throw new Error('題庫載入失敗，請確認 questions.json 是否存在。');
     dbQuestions = await response.json();
     
