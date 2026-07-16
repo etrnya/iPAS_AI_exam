@@ -604,8 +604,13 @@ function updateQuizView() {
   // 渲染解析內容
   const savedAttempts = getSavedAttempts();
   const attempt = savedAttempts[q.questionId];
-  if (attempt && attempt.explanation && (examMode !== 'mock' || isExamSubmitted)) {
-    DOM.explanationText.innerHTML = attempt.explanation;
+  
+  // 優先使用 questions.json 預載好的解析，若無則使用個人作答紀錄中的解析
+  const availableExplanation = q.explanation || (attempt && attempt.explanation) || "";
+  
+  // 只有當使用者已作答 (attempt 存在) 且解析存在時，在練習/錯題模式或模擬考交卷後自動展開解析
+  if (attempt && availableExplanation && (examMode !== 'mock' || isExamSubmitted)) {
+    DOM.explanationText.innerHTML = availableExplanation;
     DOM.explanationContainer.classList.add('active');
   } else {
     DOM.explanationContainer.classList.remove('active');
@@ -840,6 +845,26 @@ function updateStatsAndHeatmap() {
 
 // 11. AI 詳解助手 (Gemini API 串接)
 async function triggerAiExplanation() {
+  if (currentQuestions.length === 0) return;
+  const q = currentQuestions[currentIndex];
+  
+  // 優先檢查是否有預載詳解 (questions.json) 或歷史詳解 (localStorage)
+  const savedAttempts = getSavedAttempts();
+  const attempt = savedAttempts[q.questionId];
+  const existingExplanation = q.explanation || (attempt && attempt.explanation) || '';
+  
+  if (existingExplanation) {
+    DOM.explanationText.innerHTML = existingExplanation;
+    DOM.explanationContainer.classList.add('active');
+    
+    // 如果尚未將此解析同步至 localStorage，進行補存，以維持作答紀錄與解析的連動
+    const currentAnswer = userAnswers[q.questionId] || '';
+    const currentStatus = attempt ? attempt.status : (currentAnswer ? (currentAnswer === q.correctAnswer ? 'correct' : 'incorrect') : 'incorrect');
+    
+    saveAttempt(q.questionId, currentAnswer, currentStatus, existingExplanation);
+    return;
+  }
+
   const apiKey = localStorage.getItem(STORAGE_KEY_GEMINI_KEY);
   const localProxyUrl = localStorage.getItem(STORAGE_KEY_LOCAL_PROXY);
   if (!apiKey && !localProxyUrl) {
@@ -847,9 +872,6 @@ async function triggerAiExplanation() {
     DOM.settingsModal.classList.add('active');
     return;
   }
-  
-  if (currentQuestions.length === 0) return;
-  const q = currentQuestions[currentIndex];
   
   DOM.explanationText.innerText = '正在呼叫 AI 進行深度解析，請稍候...';
   DOM.explanationContainer.classList.add('active');
