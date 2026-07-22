@@ -108,30 +108,6 @@ function loadSettings() {
 
 // 事件監聽綁定
 function setupEventListeners() {
-  // 專有名詞 Modal 開關與搜尋
-  if (DOM.btnOpenGlossary) {
-    DOM.btnOpenGlossary.addEventListener('click', () => {
-      DOM.glossaryModal.classList.add('active');
-      renderGlossaryCards();
-    });
-  }
-  if (DOM.btnCloseGlossary) {
-    DOM.btnCloseGlossary.addEventListener('click', () => DOM.glossaryModal.classList.remove('active'));
-  }
-  if (DOM.inputGlossarySearch) {
-    DOM.inputGlossarySearch.addEventListener('input', () => renderGlossaryCards());
-  }
-  if (DOM.glossaryCategories) {
-    DOM.glossaryCategories.addEventListener('click', (e) => {
-      if (e.target.classList.contains('pill-btn')) {
-        DOM.glossaryCategories.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
-        e.target.classList.add('active');
-        currentCategoryFilter = e.target.dataset.cat;
-        renderGlossaryCards();
-      }
-    });
-  }
-
   // 設定 Modal 開關
   DOM.btnSettingsModal.addEventListener('click', () => DOM.settingsModal.classList.add('active'));
   DOM.btnCloseSettings.addEventListener('click', () => DOM.settingsModal.classList.remove('active'));
