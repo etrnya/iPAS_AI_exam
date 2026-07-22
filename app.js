@@ -4,6 +4,8 @@
 
 // 1. 全域變數與狀態管理
 let dbQuestions = [];        // 原始題庫 600 題
+let dbTerms = [];            // 專有名詞大辭典庫
+let currentCategoryFilter = 'all'; // 當前專有名詞篩選類別
 let filteredQuestions = [];  // 當前選定等級的題庫 (300 題)
 let currentQuestions = [];   // 當前作答題目 (篩選後)
 let currentIndex = 0;        // 當前題目 index
@@ -31,6 +33,13 @@ const TAG_RULES = [
 
 // 2. DOM 節點初始化
 const DOM = {
+  btnOpenGlossary: document.getElementById('btn-open-glossary'),
+  btnCloseGlossary: document.getElementById('btn-close-glossary'),
+  glossaryModal: document.getElementById('glossary-modal'),
+  inputGlossarySearch: document.getElementById('input-glossary-search'),
+  glossaryCategories: document.getElementById('glossary-categories'),
+  glossaryCardGrid: document.getElementById('glossary-card-grid'),
+
   btnSyncCloud: document.getElementById('btn-sync-cloud'),
   btnSettingsModal: document.getElementById('btn-settings-modal'),
   btnCloseSettings: document.getElementById('btn-close-settings'),
@@ -81,6 +90,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   loadSettings();
   setupEventListeners();
   await loadQuestionsData();
+  await loadTermsData();
 });
 
 // 載入 localStorage 設定
@@ -98,6 +108,30 @@ function loadSettings() {
 
 // 事件監聽綁定
 function setupEventListeners() {
+  // 專有名詞 Modal 開關與搜尋
+  if (DOM.btnOpenGlossary) {
+    DOM.btnOpenGlossary.addEventListener('click', () => {
+      DOM.glossaryModal.classList.add('active');
+      renderGlossaryCards();
+    });
+  }
+  if (DOM.btnCloseGlossary) {
+    DOM.btnCloseGlossary.addEventListener('click', () => DOM.glossaryModal.classList.remove('active'));
+  }
+  if (DOM.inputGlossarySearch) {
+    DOM.inputGlossarySearch.addEventListener('input', () => renderGlossaryCards());
+  }
+  if (DOM.glossaryCategories) {
+    DOM.glossaryCategories.addEventListener('click', (e) => {
+      if (e.target.classList.contains('pill-btn')) {
+        DOM.glossaryCategories.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        currentCategoryFilter = e.target.dataset.cat;
+        renderGlossaryCards();
+      }
+    });
+  }
+
   // 設定 Modal 開關
   DOM.btnSettingsModal.addEventListener('click', () => DOM.settingsModal.classList.add('active'));
   DOM.btnCloseSettings.addEventListener('click', () => DOM.settingsModal.classList.remove('active'));
@@ -995,6 +1029,114 @@ async function triggerAiExplanation() {
     DOM.explanationText.innerHTML = `<span style="color:var(--color-incorrect);">❌ AI 解析出錯：${error.message}</span>`;
   }
 }
+
+// 4.1 專有名詞大辭典資料加載與渲染
+async function loadTermsData() {
+  try {
+    const response = await fetch('terms.json?v=' + Date.now());
+    if (response.ok) {
+      dbTerms = await response.json();
+      console.log(`Successfully loaded ${dbTerms.length} glossary terms.`);
+    }
+  } catch (error) {
+    console.warn('terms.json 載入失敗，使用預設靜態詞彙', error);
+  }
+}
+
+// 渲染專有名詞 Bento 卡片
+function renderGlossaryCards() {
+  if (!DOM.glossaryCardGrid) return;
+
+  const searchQuery = (DOM.inputGlossarySearch ? DOM.inputGlossarySearch.value.trim().toLowerCase() : '');
+  
+  const filteredTerms = dbTerms.filter(t => {
+    // 類別過濾
+    const matchCat = (currentCategoryFilter === 'all' || t.category === currentCategoryFilter);
+    // 關鍵字搜尋過濾
+    const matchQuery = !searchQuery || 
+      t.term.toLowerCase().includes(searchQuery) || 
+      t.termZh.toLowerCase().includes(searchQuery) || 
+      t.definition.toLowerCase().includes(searchQuery) ||
+      (t.keyPoints && t.keyPoints.toLowerCase().includes(searchQuery));
+    return matchCat && matchQuery;
+  });
+
+  if (filteredTerms.length === 0) {
+    DOM.glossaryCardGrid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-secondary);">
+        🔍 找不到符合「<strong>${searchQuery}</strong>」的專有名詞。<br>請嘗試切換類別或輸入其他關鍵字。
+      </div>
+    `;
+    return;
+  }
+
+  DOM.glossaryCardGrid.innerHTML = filteredTerms.map(t => {
+    const relCount = t.relatedQuestions ? t.relatedQuestions.length : 0;
+    return `
+      <div class="glossary-card">
+        <div>
+          <div class="glossary-card-header">
+            <div class="glossary-title-group">
+              <h4>${t.term}</h4>
+              <div class="term-zh">${t.termZh}</div>
+            </div>
+            <span class="glossary-badge">${t.category}</span>
+          </div>
+          <div class="glossary-definition" style="margin-top: 10px;">
+            💡 <strong>觀念定義：</strong>${t.definition}
+          </div>
+          ${t.keyPoints ? `<div class="glossary-keypoints" style="margin-top: 8px;">📌 <strong>考試重點：</strong>${t.keyPoints}</div>` : ''}
+        </div>
+        
+        <div class="glossary-footer">
+          <span style="font-size: 11px; color: var(--text-secondary);">
+            包含此考點：<strong>${relCount}</strong> 道題目
+          </span>
+          ${relCount > 0 ? `
+            <button class="btn-practice-term" onclick="practiceTermQuestions('${t.id}')">
+              <span>🎯</span> 練習相關試題
+            </button>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// 點選專有名詞按鈕，跳轉至題目作答區練習關聯題目
+window.practiceTermQuestions = function(termId) {
+  const term = dbTerms.find(t => t.id === termId);
+  if (!term || !term.relatedQuestions || term.relatedQuestions.length === 0) {
+    alert('該專有名詞尚無關聯試題。');
+    return;
+  }
+
+  // 關閉 Modal
+  if (DOM.glossaryModal) DOM.glossaryModal.classList.remove('active');
+
+  // 找出題庫中的關聯題目物件
+  const relQids = term.relatedQuestions.map(rq => rq.questionId);
+  const matchedQuestions = dbQuestions.filter(q => relQids.includes(q.questionId));
+
+  if (matchedQuestions.length === 0) {
+    alert('題庫中找不到該名詞對應之完整試題。');
+    return;
+  }
+
+  // 設定當前題目並切換視圖
+  currentQuestions = matchedQuestions;
+  currentIndex = 0;
+  userAnswers = {};
+
+  // 更新介面 UI
+  DOM.subjectTag.innerText = `專題：${term.term} (${term.termZh})`;
+  DOM.questionTextContent.style.color = 'var(--text-primary)';
+  
+  renderCurrentQuestion();
+  renderBentoGrid();
+
+  alert(`🎯 已為您加載【${term.term}】相關的 ${matchedQuestions.length} 道考古試題，開始練習！`);
+};
 
 // 12. 雲端同步邏輯 (與 Google Sheets GAS 通訊)
 async function syncWithCloud() {
