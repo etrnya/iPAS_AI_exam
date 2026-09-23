@@ -52,7 +52,7 @@ def main():
         
     with open(output_path, "w", encoding="utf-8") as f:
         f.write("# iPAS AI應用規劃師（初階/中級）歷屆詳解知識庫\n\n")
-        f.write("本文件由 Agent OS 自行編譯，包含 600 道歷屆考古題，融入李宏毅老師教學風格之直覺概念拆解與學理引導。適合導入 NotebookLM 進行學習與知識整理。\n\n")
+        f.write("本文件由 Agent OS 自行編譯，包含 700 道歷屆考古題，融入李宏毅老師教學風格之直覺概念拆解與學理引導。適合導入 NotebookLM 進行學習與知識整理。\n\n")
         
         # 輸出考點大綱
         f.write("## 📚 考點分布大綱\n\n")

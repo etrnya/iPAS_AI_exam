@@ -3,7 +3,7 @@
  */
 
 // 1. 全域變數與狀態管理
-let dbQuestions = [];        // 原始題庫 600 題
+let dbQuestions = [];        // 原始題庫 700 題
 let dbTerms = [];            // 專有名詞大辭典庫
 let currentCategoryFilter = 'all'; // 當前專有名詞篩選類別
 let filteredQuestions = [];  // 當前選定等級的題庫 (300 題)
